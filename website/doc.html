@@ -188,8 +188,17 @@
             <li>左滑整行展开操作：装填、详情、导出、分享、导入、删除。</li>
             <li>右滑整行进入多选，批量删除、导出或分享。</li>
             <li>「导出」只是另存一份副本，<code>output/</code> 里的原件不动。</li>
-            <li>「导入」会把存档直接放进已安装的基岩版游戏目录，没装游戏就没有这一项。</li>
+            <li>「导入」在目标是基岩版时会把存档直接放进已安装的游戏目录；目标是 Java 版时弹出下面的「导入到 Java 版启动器」面板。</li>
           </ul>
+          <p class="note">
+            <strong>导入到 Java 版启动器</strong>：Java 版启动器没有接收存档的 intent，所以 LiteChunk 检测设备上装了哪些启动器，按各自能做到的方式交付——
+            FCL 的游戏目录在共享存储里，授权一次后可以直接把存档写进 <code>saves</code> 或某个 <code>versions/&lt;版本&gt;/saves</code>；
+            ZL2 与 PojavLauncher 的目录在 <code>Android/data</code> 里，装了 Shizuku 并能授权时可以同样直写，否则先导出到 <code>Download/LiteChunk/</code> 再按提示在启动器里导入一次。
+            无论走哪条路，写入的目录都会在提示里写清楚，切回启动器刷新或重启一次即可在存档列表里看到。
+          </p>
+          <p class="note">
+            另外，LiteChunk 把自己 <code>output/</code> 目录注册成了系统文档提供者：在支持 <code>DocumentsProvider</code> 的文件选择器里（如 AOSP 的「文件」选择器）能看到一个「LiteChunk output」入口，启动器的导入流程可以直接从这里挑 zip，不必先另存到别处。
+          </p>
           <p class="note">
             Android 11 起系统文件管理器进 <code>Android/data</code> 很费劲，建议一律用应用里的「导出」另存到你自己的文件夹。
           </p>
@@ -227,7 +236,7 @@
           </p>
           <ul class="checklist">
             <li>约 1.7 MB 的 AAR，引擎 dex 与资源全部内置，宿主无需联网。</li>
-            <li>公开 API 覆盖版本目录、存档检测、带进度与取消的异步转换，以及 <code>level.dat</code> 的读取与修改（1.0.1 起；1.0.2 起三个版本号也可写；1.0.3 起目标版本到 Java 26.4 / 基岩 1.26.70），错误以类型化 <code>ErrorCode</code> 返回。</li>
+            <li>公开 API 覆盖版本目录、存档检测、带进度与取消的异步转换，以及 <code>level.dat</code> 的读取与修改（1.0.1 起；1.0.2 起三个版本号也可写；1.0.3 起目标版本到 Java 26.4 / 基岩 1.26.70；1.0.4 起村民职业与年龄转换正确），错误以类型化 <code>ErrorCode</code> 返回。</li>
             <li>可以用本地 Maven 的 AAR，也可以把仓库作为 git submodule + 复合构建直接编译源码。</li>
             <li>转换跑在独立的 <code>:chunkbridge</code> 前台服务进程里，不占用宿主自身的大堆。</li>
             <li>与 LiteChunk 同源、同步升级，协议为 MIT。</li>
@@ -269,6 +278,21 @@
               <summary>输出文件在哪？为什么在文件管理器里找不到？</summary>
               <div class="faq__body">
                 <p>在 <code>Android/data/com.frenetic.litechunk/output/</code>。Android 11 之后系统限制了对这个目录的访问，用应用内的「导出」另存一份最省事。</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>转换好的 Java 存档怎么放进启动器？</summary>
+              <div class="faq__body">
+                <p>
+                  在文件页或转换页的输出上点「导入」，应用会列出设备里已安装的 Java 版启动器，并按各自能做到的方式交付：
+                  <strong>FCL</strong> 的游戏目录在共享存储，授权一次后直接写进去（可选共享 <code>saves</code> 或某个版本的隔离 <code>saves</code>）；
+                  <strong>ZL2 / PojavLauncher</strong> 的目录在 <code>Android/data</code> 里，装了 Shizuku 并授权后同样直写，否则导出到 <code>Download/LiteChunk/</code> 并给出在该启动器里导入的步骤。
+                </p>
+                <p>
+                  没有检测到启动器时，面板里只剩「只导出 .zip」——同样的文件也可以直接在启动器的文件选择器里从「LiteChunk output」拿到，不需要先另存。
+                  写入之后通常要切回启动器刷新一次（或重启启动器），存档才会出现在列表里。
+                </p>
               </div>
             </details>
 
