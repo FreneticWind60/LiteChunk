@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- zl_icon · 24dp · Segoe Fluent Icons 风格线框 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:tint="?attr/colorControlNormal"
+    android:viewportHeight="24">
+  <path
+      android:pathData="M11.15,2.42 Q12,2 12.85,2.42 L21.15,6.58 Q22,7 22,7.95 L22,16.05 Q22,17 21.15,17.42 L12.85,21.58 Q12,22 11.15,21.58 L2.85,17.42 Q2,17 2,16.05 L2,7.95 Q2,7 2.85,6.58 Z"
+      android:strokeWidth="1.5"
+      android:strokeColor="#000000"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:fillColor="@android:color/transparent"/>
+  <path
+      android:pathData="M12,6.8 L17.2,9.4 L17.2,14.6 L12,17.2 L6.8,14.6 L6.8,9.4 Z"
+      android:strokeWidth="1.5"
+      android:strokeColor="#000000"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:fillColor="@android:color/transparent"/>
+  <path
+      android:pathData="M6.8,9.4 L12,12 L17.2,9.4 M12,12 L12,17.2"
+      android:strokeWidth="1.5"
+      android:strokeColor="#000000"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:fillColor="@android:color/transparent"/>
+</vector>

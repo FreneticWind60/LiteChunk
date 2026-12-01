@@ -32,6 +32,9 @@
         <package android:name="com.boat.launcher" />
         <package android:name="com.mio.launcher" />
         <package android:name="com.angnesss.amethyst" />
+        <!-- Launchers the import sheet can talk to; without an entry here they are invisible on API 30+. -->
+        <package android:name="com.movtery.zalithlauncher.v2" />
+        <package android:name="net.kdt.pojavlaunch.debug" />
     </queries>
 
     <application
@@ -121,6 +124,31 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <!--
+            Makes the conversion output visible to other apps' document pickers. DocumentsContract requires the
+            MANAGE_DOCUMENTS permission on the provider (it is signature-level, so only the system holds it) and the
+            DOCUMENTS_PROVIDER action, which is how the picker discovers the root.
+        -->
+        <provider
+            android:name=".OutputProvider"
+            android:authorities="${applicationId}.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
+        <!-- Shizuku's own provider: the client library needs it to hand the binder to the manager app. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
     </application>
 
 </manifest>

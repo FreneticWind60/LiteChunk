@@ -397,6 +397,37 @@
     <string name="LevelActivity_51">你改了 $1。这些数字只声明版本，不会升级存档里的区块数据；改成不匹配的值，游戏可能直接判定存档损坏，而且保存后无法撤销。</string>
     <string name="LevelActivity_52">仍然保存</string>
 
+    <string name="JavaImport_01">导入到 Java 版启动器</string>
+    <string name="JavaImport_02">没有启动器支持直接导入存档。能写进游戏目录的会直接写好，其余的先导出成 .zip，再按提示在启动器里导入一次。写入后切回启动器刷新或重启一次，存档列表里就能看到；具体写入的目录会一并提示。</string>
+    <string name="JavaImport_03">直接写入存档目录（需要授权一次，且 FCL 的游戏目录在共享存储）</string>
+    <string name="JavaImport_04">导出 .zip，再到启动器里导入</string>
+    <string name="JavaImport_05">共享存档（.minecraft/saves）</string>
+    <string name="JavaImport_06">写到哪个存档目录</string>
+    <string name="JavaImport_07">正在写入存档…</string>
+    <string name="JavaImport_08">找不到 saves 目录，这个启动器可能还没有创建过存档</string>
+    <string name="JavaImport_09">无法写入：</string>
+    <string name="JavaImport_10">正在导出…</string>
+    <string name="JavaImport_11">导出失败：</string>
+    <string name="JavaImport_12">无法在下载目录里创建文件</string>
+    <string name="JavaImport_13">压缩包里没有 level.dat，这可能不是一个存档</string>
+    <string name="JavaImport_14">在 $1 里导入</string>
+    <string name="JavaImport_15">1. 在启动器里打开「存档管理 → 导入」。\n2. 进入「下载/LiteChunk」选中刚才那个 .zip。\n3. 导入完成后启动版本，存档就在列表里。</string>
+    <string name="JavaImport_16">1. 把导出的 .zip 留在原地，启动器里没有导入菜单。\n2. 用文件管理器把 .zip 解压到 .minecraft/saves。\n3. 重开启动器，存档会出现在列表里。</string>
+    <string name="JavaImport_17">已导出到 $1。</string>
+    <string name="JavaImport_18">打开 $1</string>
+    <string name="JavaImport_19">没有检测到 Java 版启动器，可以直接导出 .zip。</string>
+    <string name="JavaImport_20">只导出 .zip</string>
+    <string name="JavaImport_21">没有写入权限，请重新选择启动器目录</string>
+    <string name="JavaImport_22">无法打开启动器：</string>
+    <string name="JavaImport_23">已写入存档目录：$1</string>
+    <string name="JavaImport_24">用 Shizuku 直接写入存档目录</string>
+    <string name="JavaImport_25">Shizuku 没有在运行。先打开 Shizuku 应用，再回来点一次；也可以直接导出 .zip。</string>
+    <string name="JavaImport_26">Shizuku 没有授权，已改为导出 .zip</string>
+    <string name="JavaImport_27">Shizuku 写入失败，已保留导出的 .zip：</string>
+    <string name="JavaImport_28">写入存档目录（Shizuku）</string>
+    <string name="provider_output_title">LiteChunk 输出</string>
+    <string name="provider_output_summary">转换好的存档，供启动器导入</string>
+
     <string name="Limits_01">使用推荐值</string>
     <string name="Limits_02">自定义</string>
     <string name="Limits_03">导入与解压限制</string>

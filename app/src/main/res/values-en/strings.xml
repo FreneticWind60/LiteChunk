@@ -424,6 +424,37 @@
     <string name="LevelActivity_51">You changed $1. These numbers only declare a version - they do not upgrade the chunk data inside the save. A value that does not match can make the game treat the world as corrupt, and saving cannot be undone.</string>
     <string name="LevelActivity_52">Save anyway</string>
 
+    <string name="JavaImport_01">Send to a Java launcher</string>
+    <string name="JavaImport_02">No launcher accepts a world through an intent. Where the game directory is reachable the save is written straight in; otherwise it is exported as a .zip and imported once from inside the launcher. Reopen the launcher (or pull its list down to refresh) and the world shows up; the exact folder is named in the toast.</string>
+    <string name="JavaImport_03">Write straight into the saves folder (one permission; needs FCL on shared storage)</string>
+    <string name="JavaImport_04">Export a .zip, then import it in the launcher</string>
+    <string name="JavaImport_05">Shared saves (.minecraft/saves)</string>
+    <string name="JavaImport_06">Which saves folder</string>
+    <string name="JavaImport_07">Writing the save…</string>
+    <string name="JavaImport_08">No saves folder found - this launcher may never have created a world</string>
+    <string name="JavaImport_09">Cannot write:</string>
+    <string name="JavaImport_10">Exporting…</string>
+    <string name="JavaImport_11">Export failed: </string>
+    <string name="JavaImport_12">Cannot create the file in Downloads</string>
+    <string name="JavaImport_13">The archive has no level.dat, so it is probably not a save</string>
+    <string name="JavaImport_14">Import it in $1</string>
+    <string name="JavaImport_15">1. Open the launcher\'s world management and choose import.\n2. Pick the .zip under Download/LiteChunk.\n3. Launch the version afterwards - the world is in the list.</string>
+    <string name="JavaImport_16">1. The exported .zip is in Download/LiteChunk.\n2. Unpack it into .minecraft/saves with a file manager.\n3. Reopen the launcher and the world appears in the list.</string>
+    <string name="JavaImport_17">Exported to $1.</string>
+    <string name="JavaImport_18">Open $1</string>
+    <string name="JavaImport_19">No Java launcher detected - you can still export the .zip.</string>
+    <string name="JavaImport_20">Just export the .zip</string>
+    <string name="JavaImport_21">No write permission - please pick the launcher folder again</string>
+    <string name="JavaImport_22">Cannot open the launcher: </string>
+    <string name="JavaImport_23">Written to the saves folder: $1</string>
+    <string name="JavaImport_24">Write into the saves folder with Shizuku</string>
+    <string name="JavaImport_25">Shizuku is not running. Open the Shizuku app, then tap again - or just export a .zip.</string>
+    <string name="JavaImport_26">Shizuku permission denied, exported a .zip instead</string>
+    <string name="JavaImport_27">Shizuku write failed, the exported .zip is kept: </string>
+    <string name="JavaImport_28">Write into the saves folder (Shizuku)</string>
+    <string name="provider_output_title">LiteChunk output</string>
+    <string name="provider_output_summary">Converted saves, ready for a launcher to import</string>
+
     <string name="Limits_01">Use recommended</string>
     <string name="Limits_02">Custom</string>
     <string name="Limits_03">Import and unpack limits</string>

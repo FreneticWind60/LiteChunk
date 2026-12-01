@@ -424,6 +424,37 @@
     <string name="LevelActivity_51">$1 を変更しました。これらの数値はバージョンを宣言するだけで、ワールド内のチャンクデータは更新されません。一致しない値にすると、ゲームがワールドを破損とみなす可能性があり、保存後は元に戻せません。</string>
     <string name="LevelActivity_52">それでも保存</string>
 
+    <string name="JavaImport_01">Java版ランチャーへ送る</string>
+    <string name="JavaImport_02">ワールドを直接受け取るランチャーはありません。書き込める場所があればそのまま保存し、なければ .zip に書き出してランチャー側で読み込みます。書き込み後はランチャーに戻って一覧を更新（または再起動）すると表示されます。書き込み先はトーストで案内します。</string>
+    <string name="JavaImport_03">セーブフォルダに直接書き込む（許可が必要／FCL のデータが共有ストレージにある場合）</string>
+    <string name="JavaImport_04">.zip を書き出してランチャーで読み込む</string>
+    <string name="JavaImport_05">共有セーブ（.minecraft/saves）</string>
+    <string name="JavaImport_06">どのセーブフォルダに書き込みますか</string>
+    <string name="JavaImport_07">セーブを書き込み中…</string>
+    <string name="JavaImport_08">saves フォルダが見つかりません。まだワールドを作っていない可能性があります</string>
+    <string name="JavaImport_09">書き込めません：</string>
+    <string name="JavaImport_10">書き出し中…</string>
+    <string name="JavaImport_11">書き出しに失敗しました：</string>
+    <string name="JavaImport_12">ダウンロードにファイルを作成できません</string>
+    <string name="JavaImport_13">level.dat がないため、セーブではない可能性があります</string>
+    <string name="JavaImport_14">$1 で読み込む</string>
+    <string name="JavaImport_15">1. ランチャーのワールド管理から読み込みを選びます。\n2. 「Download/LiteChunk」の .zip を選びます。\n3. 読み込み後にバージョンを起動すると一覧に出ます。</string>
+    <string name="JavaImport_16">1. 書き出した .zip は「Download/LiteChunk」にあります。\n2. ファイルマネージャーで .minecraft/saves に展開します。\n3. ランチャーを開き直すと一覧に出ます。</string>
+    <string name="JavaImport_17">$1 に書き出しました。</string>
+    <string name="JavaImport_18">$1 を開く</string>
+    <string name="JavaImport_19">Java版ランチャーが見つかりません。.zip の書き出しはできます。</string>
+    <string name="JavaImport_20">.zip だけ書き出す</string>
+    <string name="JavaImport_21">書き込み権限がありません。ランチャーのフォルダを選び直してください</string>
+    <string name="JavaImport_22">ランチャーを開けません：</string>
+    <string name="JavaImport_23">セーブフォルダに書き込みました：$1</string>
+    <string name="JavaImport_24">Shizuku でセーブフォルダに直接書き込む</string>
+    <string name="JavaImport_25">Shizuku が起動していません。Shizuku アプリを開いてから、もう一度タップしてください。.zip の書き出しでも構いません。</string>
+    <string name="JavaImport_26">Shizuku の権限がないため、.zip の書き出しに切り替えました</string>
+    <string name="JavaImport_27">Shizuku での書き込みに失敗しました。書き出した .zip は残しています：</string>
+    <string name="JavaImport_28">セーブフォルダに書き込む（Shizuku）</string>
+    <string name="provider_output_title">LiteChunk の出力</string>
+    <string name="provider_output_summary">変換済みのセーブ。ランチャーから読み込めます</string>
+
     <string name="Limits_01">推奨値を使う</string>
     <string name="Limits_02">カスタム</string>
     <string name="Limits_03">取り込みと展開の上限</string>

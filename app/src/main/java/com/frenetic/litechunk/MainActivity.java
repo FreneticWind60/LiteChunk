@@ -10,6 +10,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -42,7 +43,9 @@ public class MainActivity extends AppCompatActivity {
     });
 
     private ActivityResultLauncher<String> createDocument;
+    private ActivityResultLauncher<android.net.Uri> pickLauncherTree;
     private File pendingExport;
+    private File pendingLauncherArchive;
     private int currentNightMode;
 
     /**
@@ -74,6 +77,8 @@ public class MainActivity extends AppCompatActivity {
 
         createDocument = registerForActivityResult(
                 new ActivityResultContracts.CreateDocument("application/octet-stream"), this::copyToPickedLocation);
+        pickLauncherTree = registerForActivityResult(
+                new ActivityResultContracts.OpenDocumentTree(), this::onLauncherTreePicked);
 
         binding.pager.setAdapter(new PagerAdapter(this));
         binding.pager.setOffscreenPageLimit(1);
@@ -299,6 +304,65 @@ public class MainActivity extends AppCompatActivity {
         }
         pendingExport = source;
         createDocument.launch(suggestedName);
+    }
+
+    /**
+     * Send a finished save into a Java launcher.
+     * <p>
+     * This lives on the activity rather than on a fragment because there are three entry points (the convert tab's
+     * output list, the files tab's action sheet and the row swipe) and only the activity is reachable from all of
+     * them; the tree picker launcher has to be registered here for the same reason.
+     */
+    void importGame(Store.OutputFile file) {
+        if (file == null || file.file == null) {
+            return;
+        }
+        if (file.bedrock) {
+            Importers.openInGame(this, file.file, true);
+            return;
+        }
+        importJava(file.file);
+    }
+
+    private void importJava(File archive) {
+        JavaImport.showSheet(this, archive, new JavaImport.Chooser() {
+            @Override
+            public void direct(File directArchive) {
+                Uri remembered = JavaImport.rememberedTree(MainActivity.this);
+                if (remembered != null) {
+                    writeToLauncher(remembered, directArchive);
+                    return;
+                }
+                pendingLauncherArchive = directArchive;
+                pickLauncherTree.launch(JavaImport.fclTreeHint());
+            }
+
+            @Override
+            public void exportOnly(File exportArchive) {
+                startExport(exportArchive, exportArchive.getName());
+            }
+        });
+    }
+
+    private void onLauncherTreePicked(@Nullable Uri tree) {
+        File archive = pendingLauncherArchive;
+        pendingLauncherArchive = null;
+        if (tree == null || archive == null) {
+            return;
+        }
+        try {
+            getContentResolver().takePersistableUriPermission(tree,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        } catch (SecurityException ignored) {
+            // The grant still works for this session; only remembering it for next time failed.
+        }
+        writeToLauncher(tree, archive);
+    }
+
+    private void writeToLauncher(Uri tree, File archive) {
+        JavaImport.writeIntoTree(this, tree, archive, (ok, message) -> Toast.makeText(this,
+                ok ? Text.get(R.string.JavaImport_23).replace("$1", message) : message,
+                ok ? Toast.LENGTH_SHORT : Toast.LENGTH_LONG).show());
     }
 
     private void copyToPickedLocation(Uri target) {

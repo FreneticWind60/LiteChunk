@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    One launcher in the import sheet. Two lines because the difference between the rows is not the name - the user
+    knows which launcher they installed - but whether the world is written in directly or has to be imported by hand.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="52dp"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:id="@+id/targetIcon"
+        style="@style/Widget.LiteChunk.SheetRowIcon"
+        android:src="@drawable/ic_game" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/targetName"
+            style="@style/Widget.LiteChunk.SheetRowLabel"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/targetDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="2dp"
+            android:textAppearance="@style/Text.LiteChunk.Caption" />
+    </LinearLayout>
+
+</LinearLayout>

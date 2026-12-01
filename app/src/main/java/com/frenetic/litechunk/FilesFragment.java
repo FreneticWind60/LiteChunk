@@ -379,7 +379,7 @@ public class FilesFragment extends Fragment implements Store.Listener, FileAdapt
 
     @Override
     public void onImport(Store.OutputFile file) {
-        Importers.openInGame(requireActivity(), file.file, file.bedrock);
+        ((MainActivity) requireActivity()).importGame(file);
     }
 
     @Override

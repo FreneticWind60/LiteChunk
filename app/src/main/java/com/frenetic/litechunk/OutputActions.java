@@ -109,7 +109,7 @@ final class OutputActions {
     }
 
     static void importGame(FragmentActivity activity, Store.OutputFile file) {
-        Importers.openInGame(activity, file.file, file.bedrock);
+        ((MainActivity) activity).importGame(file);
     }
 
     static void confirmDelete(FragmentActivity activity, List<Store.OutputFile> files, OnDeleted callback) {
