@@ -33,8 +33,8 @@ android {
         // The 10^8 scale (rather than 10^7) is deliberate: the first two previews shipped as
         // 12_100_501 / 12_100_502 under an older encoding, and a release has to be installable over
         // them on any device that still has one.
-        versionCode = 122_000_553
-        versionName = "1.22.0 build5 pr3"
+        versionCode = 122_000_554
+        versionName = "1.22.0 build5 pr4"
     }
 
     buildFeatures {
@@ -96,6 +96,10 @@ dependencies {
     implementation("androidx.viewpager2:viewpager2:1.1.0")
     implementation("androidx.fragment:fragment:1.8.5")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
+    // Shizuku is the only route into another app's Android/data (see ShizukuShell). Both artifacts are tiny and
+    // optional at runtime: without the manager app installed nothing in this dependency is ever called.
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
     // The engine, its dex loader and the public facade all arrive from the ChunkBridge composite build
     // declared in settings.gradle.kts; `api` comes with it as a transitive dependency.
     implementation("com.frenetic.chunkbridge:chunkbridge:1.0.1")
