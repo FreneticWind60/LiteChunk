@@ -24,7 +24,7 @@ android {
         applicationId = "com.frenetic.litechunk"
         minSdk = 27
         targetSdk = 37
-        // 1.22.0 build5 pr3
+        // 1.22.1 build5
         // versionCode = major*10^8 + minor*10^6 + patch*10^4 + build*100 + stage,
         //   stage = 1..49 for a preview ("prN"), 50 for the released build.
         //   -> 1.21.0 build1 = 121_000_150, 1.21.0 build2 = 121_000_250, 1.21.0 build3 = 121_000_350.
@@ -33,8 +33,8 @@ android {
         // The 10^8 scale (rather than 10^7) is deliberate: the first two previews shipped as
         // 12_100_501 / 12_100_502 under an older encoding, and a release has to be installable over
         // them on any device that still has one.
-        versionCode = 122_000_554
-        versionName = "1.22.0 build5 pr4"
+        versionCode = 122_010_550
+        versionName = "1.22.1 build5"
     }
 
     buildFeatures {
@@ -102,5 +102,5 @@ dependencies {
     implementation("dev.rikka.shizuku:provider:13.1.5")
     // The engine, its dex loader and the public facade all arrive from the ChunkBridge composite build
     // declared in settings.gradle.kts; `api` comes with it as a transitive dependency.
-    implementation("com.frenetic.chunkbridge:chunkbridge:1.0.1")
+    implementation("com.frenetic.chunkbridge:chunkbridge:1.0.5")
 }
