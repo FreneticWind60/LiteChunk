@@ -75,6 +75,9 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
     private String shownQuote = "";
     /** One scroll per run, see {@link #renderInternal()}. */
     private boolean autoScrolled;
+    /** Remembered independently of the edition toggle, so switching to Java and back does not lose the choice. */
+    private boolean chineseOutput;
+    private static final String KEY_CHINESE_OUTPUT = "convertChineseOutput";
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -142,6 +145,15 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
         });
         binding.rowVersion.setOnClickListener(v -> showVersionPicker());
         binding.rowNaming.setOnClickListener(v -> showNamingSheet());
+        chineseOutput = requireContext().getSharedPreferences("litechunk", Context.MODE_PRIVATE)
+                .getBoolean(KEY_CHINESE_OUTPUT, false);
+        binding.cbChineseOutput.setChecked(chineseOutput);
+        binding.cbChineseOutput.setOnCheckedChangeListener((button, checked) -> {
+            chineseOutput = checked;
+            requireContext().getSharedPreferences("litechunk", Context.MODE_PRIVATE)
+                    .edit().putBoolean(KEY_CHINESE_OUTPUT, checked).apply();
+            render();
+        });
 
         store.addListener(this);
         controller.addListener(this);
@@ -412,7 +424,8 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
     }
 
     private String namingPreview(boolean bedrock) {
-        String name = Naming.preview(requireContext(), namingSampleName(), bedrock);
+        String name = Naming.preview(requireContext(), namingSampleName(), bedrock,
+                bedrock && chineseOutput);
         // The extension is part of what the user is choosing: turning off Text.get(R.string.ConvertFragment_09) changes it.
         String extension = bedrock && Naming.mcworld(requireContext()) ? ".mcworld" : ".zip";
         return name + extension;
@@ -444,6 +457,7 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
         List<String> enabled = Naming.split(Naming.enabled(context));
         String[] separator = {Naming.separator(context)};
         boolean bedrock = edition.equals("BEDROCK");
+        boolean encrypted = bedrock && chineseOutput;
         String sample = namingSampleName();
         // One timestamp for the whole session in the sheet. Re-reading the clock on every refresh made the minute
         // field tick over while the user was still deciding, which looks like a bug in the preview.
@@ -451,7 +465,7 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
 
         Runnable refresh = () -> {
             String rendered = Naming.render(Naming.join(order), Naming.join(enabled), separator[0],
-                    sample, bedrock, sampleTime);
+                    sample, bedrock, sampleTime, encrypted);
             String extension = bedrock && Naming.mcworld(context) ? ".mcworld" : ".zip";
             preview.setText(rendered + extension);
             note.setText(enabled.isEmpty()
@@ -460,7 +474,7 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
         };
 
         rows.setLayoutManager(new LinearLayoutManager(context));
-        NamingAdapter adapter = new NamingAdapter(context, order, enabled, refresh);
+        NamingAdapter adapter = new NamingAdapter(context, order, enabled, refresh, encrypted);
         rows.setAdapter(adapter);
         ItemTouchHelper drag = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(
                 ItemTouchHelper.UP | ItemTouchHelper.DOWN, 0) {
@@ -472,7 +486,8 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
                 if (start < 0 || end < 0) {
                     return false;
                 }
-                Collections.swap(order, start, end);
+                Collections.swap(order, order.indexOf(adapter.visibleToken(start)),
+                        order.indexOf(adapter.visibleToken(end)));
                 adapter.notifyItemMoved(start, end);
                 refresh.run();
                 return true;
@@ -545,13 +560,29 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
         private final List<String> order;
         private final List<String> enabled;
         private final Runnable onChanged;
+        private final boolean showEncrypted;
         private ItemTouchHelper drag;
 
-        NamingAdapter(Context context, List<String> order, List<String> enabled, Runnable onChanged) {
+        NamingAdapter(Context context, List<String> order, List<String> enabled, Runnable onChanged,
+                      boolean showEncrypted) {
             this.context = context;
             this.order = order;
             this.enabled = enabled;
             this.onChanged = onChanged;
+            this.showEncrypted = showEncrypted;
+        }
+
+        String visibleToken(int position) {
+            int seen = 0;
+            for (String token : order) {
+                if (Naming.TOKEN_ENC.equals(token) && !showEncrypted) {
+                    continue;
+                }
+                if (seen++ == position) {
+                    return token;
+                }
+            }
+            return order.get(0);
         }
 
         void setDrag(ItemTouchHelper drag) {
@@ -587,7 +618,7 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
 
         @Override
         public void onBindViewHolder(@NonNull Holder holder, int position) {
-            String token = order.get(position);
+            String token = visibleToken(position);
             // Detached first: assigning the saved state would otherwise fire the listener and rewrite the list
             // while the adapter is still binding it.
             holder.check.setOnCheckedChangeListener(null);
@@ -611,7 +642,11 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
 
         @Override
         public int getItemCount() {
-            return order.size();
+            int count = order.size();
+            if (!showEncrypted && order.contains(Naming.TOKEN_ENC)) {
+                count--;
+            }
+            return count;
         }
 
         static final class Holder extends RecyclerView.ViewHolder {
@@ -656,6 +691,10 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
         if (controller.isRunning()) {
             return;
         }
+        if (ChineseActions.isBusy() || ChineseImport.isBusy()) {
+            Toast.makeText(requireContext(), Text.get(R.string.ChineseActions_busy), Toast.LENGTH_SHORT).show();
+            return;
+        }
         String id = currentFormatId();
         if (id == null) {
             Toast.makeText(requireContext(), Text.get(R.string.ConvertFragment_15), Toast.LENGTH_SHORT).show();
@@ -669,6 +708,7 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
         boolean packMcworld = bedrock && Naming.mcworld(requireContext());
         boolean deleteSource = binding.cbDeleteSource.isChecked();
         boolean convertEntities = binding.cbConvertEntities.isChecked();
+        boolean protectForChinese = bedrock && chineseOutput;
 
         // A conversion that runs out of room fails halfway, and the user is left guessing which of the two things
         // went wrong (bad save, or full disk). Asking here turns that into a decision. Only a warning: the estimate
@@ -685,12 +725,13 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
                     .setNegativeButton(Text.get(R.string.ConvertFragment_22), null)
                     .setPositiveButton(Text.get(R.string.ConvertFragment_23), (dialog, which) -> {
                         announceBackgroundLimits(() -> begin(controller, store, id, packMcworld, deleteSource,
-                                convertEntities));
+                                convertEntities, protectForChinese));
                     })
                     .show();
             return;
         }
-        announceBackgroundLimits(() -> begin(controller, store, id, packMcworld, deleteSource, convertEntities));
+        announceBackgroundLimits(() -> begin(controller, store, id, packMcworld, deleteSource, convertEntities,
+                protectForChinese));
     }
 
     /**
@@ -772,8 +813,9 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
     }
 
     private void begin(Controller controller, Store store, String id, boolean packMcworld, boolean deleteSource,
-                       boolean convertEntities) {
-        controller.start(new ArrayList<>(store.queue), id, packMcworld, deleteSource, convertEntities);
+                       boolean convertEntities, boolean protectForChinese) {
+        controller.start(new ArrayList<>(store.queue), id, packMcworld, deleteSource, convertEntities,
+                protectForChinese);
         render();
     }
 
@@ -846,6 +888,9 @@ public class ConvertFragment extends Fragment implements Store.Listener, Control
         binding.cbDeleteSource.setEnabled(!running);
         binding.rowVersion.setEnabled(!running);
         binding.rowNaming.setEnabled(!running);
+        binding.cbChineseOutput.setEnabled(bedrock && !running);
+        binding.cbChineseOutput.setAlpha(bedrock && !running ? 1F : 0.45F);
+        binding.tvChineseOutputHint.setAlpha(bedrock ? 1F : 0.45F);
 
         if (formats == null) {
             binding.tvEngine.setText(Text.get(R.string.ConvertFragment_35));

@@ -59,6 +59,24 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/rowEncryptChinese"
+        style="@style/Widget.LiteChunk.SheetRow">
+
+        <ImageView style="@style/Widget.LiteChunk.SheetRowIcon" android:src="@drawable/ic_bedrock_chinese" />
+
+        <TextView style="@style/Widget.LiteChunk.SheetRowLabel" android:text="@string/ChineseActions_encrypt_title" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/rowDecryptChinese"
+        style="@style/Widget.LiteChunk.SheetRow">
+
+        <ImageView style="@style/Widget.LiteChunk.SheetRowIcon" android:src="@drawable/ic_bedrock_chinese" />
+
+        <TextView style="@style/Widget.LiteChunk.SheetRowLabel" android:text="@string/ChineseActions_decrypt_title" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/rowExportMcworld"
         style="@style/Widget.LiteChunk.SheetRow">
 

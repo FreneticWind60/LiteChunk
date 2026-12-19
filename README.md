@@ -5,7 +5,7 @@ Android 上的 Minecraft 存档互转工具（Java 版 ⇄ 基岩版）。转换
 [ChunkBridge SDK](https://github.com/FreneticWind60/ChunkBridge) 提供：引擎 dex 内嵌在 AAR 里，在
 `:chunkbridge` 进程中通过 `DexClassLoader` 加载。
 
-- 包名 `com.frenetic.litechunk`，版本 `1.22.1 build5`（正式版，引擎来自 ChunkBridge SDK 1.0.5 / Chunker 1.22.1）
+- 包名 `com.frenetic.litechunk`，版本 `1.22.1 build5 pr5`（待发布；引擎来自 ChunkBridge SDK 1.0.5 / Chunker 1.22.1，新增普通中国版存档支持与 Shizuku 中国版导入）
 - 每个版本的新特性与已知局限见 [`VERSION.md`](VERSION.md)
 - 最低系统 Android 8.1（API 27）—— `java.nio.file` 与基岩版 1.26 的共同下限；目标 API 37
 - 只做一件事：选存档 → 选版本 → 转换 → 保存 / 分享 / 导入

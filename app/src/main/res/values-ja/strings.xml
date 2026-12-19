@@ -475,4 +475,48 @@
     <string name="ConvertFragment_45">バージョンを検索</string>
 
     <string name="ConvertFragment_46">一致するバージョンがありません</string>
+    <string name="chinese_output">中国版のワールドとして出力</string>
+    <string name="chinese_output_hint">ベッドロック版の変換先を選んだときのみ使用できます。中国版の通常暗号化を入力すると自動で復号し、通常暗号化で出力します（二重暗号化は処理しません）。</string>
+
+    <string name="ChineseActions_encrypt_title">中国版のワールドとして暗号化</string>
+    <string name="ChineseActions_decrypt_title">中国版のワールドを復号</string>
+    <string name="ChineseActions_encrypt_intro">通常暗号化は既定のキーを使用します。独自の16進キーも指定できます。ワールドデータだけを処理します。二次暗号化（AES）には対応していません。</string>
+    <string name="ChineseActions_decrypt_intro">通常復号は既定のキーを試し、次にキーを導出します。独自キーの能動暗号化には元のキーを入力してください。二次暗号化（AES）には対応していません。</string>
+    <string name="ChineseActions_passive_encrypt">通常暗号化（既定）</string>
+    <string name="ChineseActions_passive_decrypt">通常復号（キーを自動検出）</string>
+    <string name="ChineseActions_active_encrypt">能動暗号化（16進キーを指定）</string>
+    <string name="ChineseActions_active_decrypt">能動復号（元の16進キーを入力）</string>
+    <string name="ChineseActions_key_hint">16進キー（空欄なら自動検出）</string>
+    <string name="ChineseActions_encrypt_confirm">暗号化を開始</string>
+    <string name="ChineseActions_decrypt_confirm">復号を開始</string>
+    <string name="ChineseActions_cancel">キャンセル</string>
+    <string name="ChineseActions_ok">OK</string>
+    <string name="ChineseActions_busy">別のファイルを処理中です。しばらくお待ちください</string>
+    <string name="ChineseActions_wait_conversion">現在の変換が終わるまでお待ちください</string>
+    <string name="ChineseActions_invalid_key">有効な16進キーを入力してください（0x の接頭辞は任意、先頭の 0 は省略可）</string>
+    <string name="ChineseActions_empty_fallback">キーが未入力のため通常暗号化を使用します</string>
+    <string name="ChineseActions_empty_derive">キーが未入力のため自動検出して復号します</string>
+    <string name="ChineseActions_done">完了しました：$1</string>
+    <string name="ChineseActions_failed">操作に失敗しました：$1</string>
+    <string name="ChineseActions_encrypting">ワールドデータを暗号化中…</string>
+    <string name="ChineseActions_decrypting">ワールドデータを復号中…</string>
+    <string name="ChineseActions_secondary_title">この中国版データには二重暗号化が使われています</string>
+    <string name="ChineseActions_secondary_message">現在の 0x90 中国版リソースセンターのデータは二重暗号化キーをアーカイブ内に持たないため、SDK ではオフライン復号できません。破損を防ぐため何も変更しませんでした。通常の 0x80 保護には「中国版のワールドを復号」を使用できます。</string>
+
+    <string name="output_edition_chinese">中国版</string>
+    <string name="output_edition_secondary">中国版（二重暗号化・ファイル単位の変換は未対応）</string>
+    <string name="output_edition_unknown">ベッドロック版（暗号化の種類が不明）</string>
+
+    <string name="ChineseImport_title">中国版ワールドをインポート</string>
+    <string name="ChineseImport_confirm">Shizuku を使って、このワールドを中国版 Minecraft の minecraftWorlds に書き込みます。同名のワールドは上書きせず、新しいものだけを追加します。続けますか？</string>
+    <string name="ChineseImport_action">インポート</string>
+    <string name="ChineseImport_no_shizuku">中国版のインポートには Shizuku のインストールと有効化が必要です</string>
+    <string name="ChineseImport_not_running">中国版をインポートする前に Shizuku サービスを開始してください</string>
+    <string name="ChineseImport_denied">Shizuku の権限が得られないため、中国版へインポートできません</string>
+    <string name="ChineseImport_exporting">ワールドのアーカイブを書き出し中…</string>
+    <string name="ChineseImport_importing">Shizuku で中国版ワールドをインポート中…</string>
+    <string name="ChineseImport_invalid">有効なベッドロック版ワールドではありません（level.dat が見つからないか、安全でないパスがあります）。</string>
+    <string name="ChineseImport_exists">同じ名前の中国版ワールドは既に存在します：「$1」。ファイルは上書きされていません。名前を変更するか、既存のワールドを削除してください。</string>
+    <string name="ChineseImport_done">中国版ワールドをインポートしました：$1</string>
+    <string name="ChineseImport_failed">中国版のインポートに失敗しました：$1</string>
 </resources>

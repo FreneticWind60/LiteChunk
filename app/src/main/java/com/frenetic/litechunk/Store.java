@@ -4,6 +4,8 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.frenetic.litechunk.sdk.ChineseArchive;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -22,6 +24,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * In-memory state shared by both pages: the conversion list and the contents of {@code output/}.
@@ -39,17 +42,59 @@ final class Store {
         final long size;
         final boolean bedrock;
         final long modified;
+        /** What the archive's database looks like; only meaningful when {@link #bedrock} is true. */
+        final ChineseArchive.Kind chineseKind;
 
         OutputFile(File file, long size, boolean bedrock) {
+            this(file, size, bedrock, bedrock ? ChineseArchive.Kind.INTERNATIONAL
+                    : ChineseArchive.Kind.NOT_BEDROCK_ARCHIVE);
+        }
+
+        OutputFile(File file, long size, boolean bedrock, ChineseArchive.Kind chineseKind) {
             this.file = file;
             this.name = file.getName();
             this.size = size;
             this.bedrock = bedrock;
+            this.chineseKind = chineseKind == null ? ChineseArchive.Kind.NOT_BEDROCK_ARCHIVE : chineseKind;
             this.modified = file.lastModified();
         }
 
         String editionLabel() {
-            return bedrock ? Text.get(R.string.Store_01) : Text.get(R.string.Store_02);
+            if (!bedrock) {
+                return Text.get(R.string.Store_02);
+            }
+            switch (chineseKind) {
+                case CHINESE_XOR:
+                    return Text.get(R.string.output_edition_chinese);
+                case SECONDARY_UNSUPPORTED:
+                    return Text.get(R.string.output_edition_secondary);
+                case MIXED:
+                case DAMAGED:
+                case NOT_BEDROCK_ARCHIVE:
+                    return Text.get(R.string.output_edition_unknown);
+                default:
+                    return Text.get(R.string.Store_01);
+            }
+        }
+
+        boolean isZipOrMcworld() {
+            String lower = name.toLowerCase(java.util.Locale.ROOT);
+            return lower.endsWith(".zip") || lower.endsWith(".mcworld");
+        }
+
+        /** A plain, readable Bedrock archive: the only kind that may be encrypted from the file page. */
+        boolean canEncryptChinese() {
+            return isZipOrMcworld() && bedrock && chineseKind == ChineseArchive.Kind.INTERNATIONAL;
+        }
+
+        /** Ordinary Chinese XOR for import; secondary encryption is deliberately not treated as importable. */
+        boolean isChineseImportable() {
+            return isZipOrMcworld() && bedrock && chineseKind == ChineseArchive.Kind.CHINESE_XOR;
+        }
+
+        boolean canAttemptDecryptChinese() {
+            return isZipOrMcworld() && bedrock && (chineseKind == ChineseArchive.Kind.CHINESE_XOR
+                    || chineseKind == ChineseArchive.Kind.SECONDARY_UNSUPPORTED);
         }
     }
 
@@ -72,6 +117,7 @@ final class Store {
 
     private final Context app;
     private final Handler main = new Handler(Looper.getMainLooper());
+    private final AtomicInteger outputGeneration = new AtomicInteger();
     private final ExecutorService io = Executors.newSingleThreadExecutor(runnable -> {
         Thread thread = new Thread(runnable, "litechunk-store");
         thread.setPriority(Thread.MIN_PRIORITY);
@@ -271,23 +317,36 @@ final class Store {
     }
 
     void refreshOutputs() {
-        File directory = Paths.output(app);
-        File[] files = directory.listFiles((dir, name) -> WorldFiles.isOutputArchive(name));
-        List<OutputFile> scanned = new ArrayList<>();
-        if (files != null) {
-            for (File file : files) {
-                if (!file.isFile()) {
-                    continue;
+        final int generation = outputGeneration.incrementAndGet();
+        // Classification opens every archive and walks the LevelDB headers. Keep it off the main thread: a gallery
+        // of large saves must not stutter just because the Files page resumed.
+        io.execute(() -> {
+            File directory = Paths.output(app);
+            File[] files = directory.listFiles((dir, name) -> WorldFiles.isOutputArchive(name));
+            List<OutputFile> scanned = new ArrayList<>();
+            if (files != null) {
+                for (File file : files) {
+                    if (!file.isFile()) {
+                        continue;
+                    }
+                    String lower = file.getName().toLowerCase(java.util.Locale.ROOT);
+                    ChineseArchive.Kind kind = ChineseArchive.inspect(file);
+                    boolean bedrock = kind != ChineseArchive.Kind.NOT_BEDROCK_ARCHIVE
+                            || lower.endsWith(".mcworld") || WorldFiles.isBedrockArchive(file);
+                    scanned.add(new OutputFile(file, file.length(), bedrock, kind));
                 }
-                String lower = file.getName().toLowerCase(java.util.Locale.ROOT);
-                boolean bedrock = lower.endsWith(".mcworld") || WorldFiles.isBedrockArchive(file);
-                scanned.add(new OutputFile(file, file.length(), bedrock));
             }
-        }
-        scanned.sort((left, right) -> Long.compare(right.modified, left.modified));
-        outputs.clear();
-        outputs.addAll(scanned);
-        notifyOutputs();
+            scanned.sort((left, right) -> Long.compare(right.modified, left.modified));
+            main.post(() -> {
+                // Several resumes can request a scan at once. Only the newest result may replace the list.
+                if (generation != outputGeneration.get()) {
+                    return;
+                }
+                outputs.clear();
+                outputs.addAll(scanned);
+                notifyOutputs();
+            });
+        });
     }
 
     long outputTotalSize() {

@@ -214,6 +214,8 @@
     <string name="Job_15">转换已取消。</string>
     <string name="Job_16">转换引擎加载失败。建议清除应用数据或重新安装后再试。</string>
     <string name="Job_17">请把应用切到前台后再开始转换。</string>
+    <string name="Job_18">存档中普通文件与加密文件混在一起，已拒绝自动识别。请到文件页按存档分别解密。</string>
+    <string name="Job_19">这是资源中心二次加密存档，当前不支持自动解密。</string>
     <string name="LevelActivity_01">未知错误</string>
     <string name="LevelActivity_02">未知错误</string>
     <string name="LevelActivity_03">无法读取 level.dat</string>
@@ -448,4 +450,49 @@
     <string name="ConvertFragment_45">搜索版本号</string>
 
     <string name="ConvertFragment_46">没有匹配的版本</string>
+    <string name="Naming_10">加密标记（Enc）</string>
+    <string name="chinese_output">输出为中国版存档</string>
+    <string name="chinese_output_hint">仅在选中基岩版目标时可用；中国版普通加密输入会自动解密，输出普通加密（不处理二次加密）。</string>
+
+    <string name="ChineseActions_encrypt_title">加密为中国版存档</string>
+    <string name="ChineseActions_decrypt_title">解密中国版存档</string>
+    <string name="ChineseActions_encrypt_intro">普通加密使用默认密钥；也可以填写自定义十六进制密钥。只处理世界数据，不修改游戏内容。二次加密（AES）暂不支持。</string>
+    <string name="ChineseActions_decrypt_intro">普通解密会自动尝试默认密钥、再推导密钥。若主动加密用了自定义密钥，请填写原密钥。二次加密（AES）暂不支持。</string>
+    <string name="ChineseActions_passive_encrypt">普通加密（默认）</string>
+    <string name="ChineseActions_passive_decrypt">普通解密（自动检测密钥）</string>
+    <string name="ChineseActions_active_encrypt">主动加密（自定义十六进制密钥）</string>
+    <string name="ChineseActions_active_decrypt">主动解密（填写原十六进制密钥）</string>
+    <string name="ChineseActions_key_hint">十六进制密钥（留空自动检测）</string>
+    <string name="ChineseActions_encrypt_confirm">开始加密</string>
+    <string name="ChineseActions_decrypt_confirm">开始解密</string>
+    <string name="ChineseActions_cancel">取消</string>
+    <string name="ChineseActions_ok">好</string>
+    <string name="ChineseActions_busy">正在处理另一个文件，请稍候</string>
+    <string name="ChineseActions_wait_conversion">请等待当前转换任务完成</string>
+    <string name="ChineseActions_invalid_key">请输入有效的十六进制密钥（可带 0x 前缀，允许省略前导 0）</string>
+    <string name="ChineseActions_empty_fallback">未填写密钥，将使用普通加密</string>
+    <string name="ChineseActions_empty_derive">未填写密钥，将自动检测并解密</string>
+    <string name="ChineseActions_done">已完成：$1</string>
+    <string name="ChineseActions_failed">操作失败：$1</string>
+    <string name="ChineseActions_encrypting">正在加密世界数据…</string>
+    <string name="ChineseActions_decrypting">正在解密世界数据…</string>
+    <string name="ChineseActions_secondary_title">该中国版存档使用了二次加密</string>
+    <string name="ChineseActions_secondary_message">当前 0x90 中国版资源中心存档的二次加密密钥不在存档中，SDK 无法离线解密；为避免损坏数据，本次未执行操作。普通 0x80 保护可以使用“解密中国版存档”。</string>
+
+    <string name="output_edition_chinese">中国版</string>
+    <string name="output_edition_secondary">中国版（二次加密，暂不支持逐档转换）</string>
+    <string name="output_edition_unknown">基岩版（加密类型未知）</string>
+
+    <string name="ChineseImport_title">导入中国版世界</string>
+    <string name="ChineseImport_confirm">将通过 Shizuku 把世界写入中国版 Minecraft 的 minecraftWorlds 目录。只新增世界，不会覆盖同名世界。是否继续？</string>
+    <string name="ChineseImport_action">导入</string>
+    <string name="ChineseImport_no_shizuku">导入中国版需要安装并启用 Shizuku</string>
+    <string name="ChineseImport_not_running">请先启动 Shizuku 服务后再导入中国版</string>
+    <string name="ChineseImport_denied">未获得 Shizuku 权限，无法导入中国版</string>
+    <string name="ChineseImport_exporting">正在导出世界压缩包…</string>
+    <string name="ChineseImport_importing">正在通过 Shizuku 导入中国版世界…</string>
+    <string name="ChineseImport_invalid">不是有效的基岩版世界压缩包（未找到 level.dat，或压缩包路径不安全）。</string>
+    <string name="ChineseImport_exists">中国版已存在同名世界“$1”。本次未覆盖任何文件，请先改名或删除该世界。</string>
+    <string name="ChineseImport_done">已导入中国版世界：$1</string>
+    <string name="ChineseImport_failed">导入中国版失败：$1</string>
 </resources>

@@ -85,6 +85,7 @@ final class Controller {
     private boolean packMcworld;
     private boolean deleteSource;
     private boolean convertEntities;
+    private boolean chineseOutput;
     /** The SDK cancels by killing its process, so the handle is the only way to reach the running item. */
     private ConversionHandle handle;
 
@@ -329,8 +330,8 @@ final class Controller {
     // ---------------------------------------------------------------------------------------------
 
     void start(List<QueueItem> items, String formatId, boolean packMcworld, boolean deleteSource,
-               boolean convertEntities) {
-        if (state == State.RUNNING || items.isEmpty()) {
+               boolean convertEntities, boolean chineseOutput) {
+        if (state == State.RUNNING || items.isEmpty() || ChineseActions.isBusy() || ChineseImport.isBusy()) {
             return;
         }
         state = State.RUNNING;
@@ -339,6 +340,7 @@ final class Controller {
         this.packMcworld = packMcworld;
         this.deleteSource = deleteSource;
         this.convertEntities = convertEntities;
+        this.chineseOutput = chineseOutput;
         index = 0;
         total = batch.size();
         currentName = batch.get(0).name;
@@ -427,6 +429,7 @@ final class Controller {
         ConversionRequest.Builder builder = new ConversionRequest.Builder()
                 .targetFormatId(targetFormatId)
                 .convertEntities(convertEntities)
+                .chineseOutput(chineseOutput)
                 .outputFile(outputFor(item))
                 .notificationTitle(Text.get(R.string.app_name))
                 .notificationText(item.name);
@@ -453,7 +456,7 @@ final class Controller {
         boolean bedrock = targetFormatId != null
                 && targetFormatId.toUpperCase(Locale.US).startsWith("BEDROCK");
         String base = Naming.render(Naming.order(app), Naming.enabled(app), Naming.separator(app),
-                item.name, bedrock, System.currentTimeMillis());
+                item.name, bedrock, System.currentTimeMillis(), bedrock && chineseOutput);
         String extension = bedrock && packMcworld ? ".mcworld" : ".zip";
         return WorldFiles.unique(Paths.output(app), base + extension);
     }
@@ -534,6 +537,10 @@ final class Controller {
                 return Text.get(R.string.Job_07);
             case ARCHIVE_DAMAGED:
                 return Text.get(R.string.Job_08);
+            case ARCHIVE_PARTIALLY_ENCRYPTED:
+                return Text.get(R.string.Job_18);
+            case ARCHIVE_ENCRYPTION_UNSUPPORTED:
+                return Text.get(R.string.Job_19);
             case WORLD_NOT_FOUND:
                 return Text.get(R.string.Job_09);
             case FORMAT_UNSUPPORTED:

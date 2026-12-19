@@ -317,6 +317,15 @@ public class MainActivity extends AppCompatActivity {
         if (file == null || file.file == null) {
             return;
         }
+        if (file.isChineseImportable()) {
+            ChineseImport.open(this, file.file);
+            return;
+        }
+        if (file.chineseKind == com.frenetic.litechunk.sdk.ChineseArchive.Kind.SECONDARY_UNSUPPORTED) {
+            Toast.makeText(this, Text.get(R.string.ChineseActions_secondary_title) + "\n"
+                    + Text.get(R.string.ChineseActions_secondary_message), Toast.LENGTH_LONG).show();
+            return;
+        }
         if (file.bedrock) {
             Importers.openInGame(this, file.file, true);
             return;

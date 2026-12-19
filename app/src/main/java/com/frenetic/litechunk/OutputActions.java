@@ -24,8 +24,9 @@ final class OutputActions {
     private OutputActions() {
     }
 
+    /** Called from the Files page, the only place where archive-level Chinese transformations are offered. */
     static void showSheet(FragmentActivity activity, Store.OutputFile file) {
-        showSheet(activity, file, null);
+        showSheet(activity, file, null, true);
     }
 
     /**
@@ -33,6 +34,11 @@ final class OutputActions {
      *                  (the round output list) can drop the row instead of showing a file that is already gone.
      */
     static void showSheet(FragmentActivity activity, Store.OutputFile file, OnDeleted onDeleted) {
+        showSheet(activity, file, onDeleted, false);
+    }
+
+    private static void showSheet(FragmentActivity activity, Store.OutputFile file, OnDeleted onDeleted,
+                                  boolean filesPage) {
         BottomSheetDialog sheet = new BottomSheetDialog(activity);
         View content = LayoutInflater.from(activity).inflate(R.layout.sheet_output_actions, null);
         content.<android.widget.TextView>findViewById(R.id.tvTitle).setText(file.name);
@@ -46,6 +52,18 @@ final class OutputActions {
         content.findViewById(R.id.rowDetails).setOnClickListener(view -> {
             sheet.dismiss();
             details(activity, file);
+        });
+        View encryptChinese = content.findViewById(R.id.rowEncryptChinese);
+        View decryptChinese = content.findViewById(R.id.rowDecryptChinese);
+        encryptChinese.setVisibility(filesPage && file.canEncryptChinese() ? View.VISIBLE : View.GONE);
+        decryptChinese.setVisibility(filesPage && file.canAttemptDecryptChinese() ? View.VISIBLE : View.GONE);
+        encryptChinese.setOnClickListener(view -> {
+            sheet.dismiss();
+            ChineseActions.encrypt(activity, file);
+        });
+        decryptChinese.setOnClickListener(view -> {
+            sheet.dismiss();
+            ChineseActions.decrypt(activity, file);
         });
         content.findViewById(R.id.rowExportZip).setOnClickListener(view -> {
             sheet.dismiss();
@@ -116,6 +134,11 @@ final class OutputActions {
         if (files.isEmpty()) {
             return;
         }
+        if (ChineseActions.isBusy()) {
+            android.widget.Toast.makeText(activity, Text.get(R.string.ChineseActions_busy),
+                    android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
         String message = files.size() == 1
                 ? Text.get(R.string.OutputActions_03) + files.get(0).name + Text.get(R.string.OutputActions_04)
                 : Text.get(R.string.OutputActions_05) + files.size() + Text.get(R.string.OutputActions_06);
@@ -134,8 +157,11 @@ final class OutputActions {
 
     /** Wrap a file produced by this round so the shared actions can be reused for it. */
     static Store.OutputFile wrap(File file) {
+        com.frenetic.litechunk.sdk.ChineseArchive.Kind kind =
+                com.frenetic.litechunk.sdk.ChineseArchive.inspect(file);
         boolean bedrock = file.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".mcworld")
+                || kind != com.frenetic.litechunk.sdk.ChineseArchive.Kind.NOT_BEDROCK_ARCHIVE
                 || WorldFiles.isBedrockArchive(file);
-        return new Store.OutputFile(file, file.isFile() ? file.length() : 0L, bedrock);
+        return new Store.OutputFile(file, file.isFile() ? file.length() : 0L, bedrock, kind);
     }
 }

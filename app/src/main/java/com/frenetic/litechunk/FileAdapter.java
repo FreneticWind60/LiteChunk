@@ -173,7 +173,14 @@ final class FileAdapter extends RecyclerView.Adapter<FileAdapter.Holder> {
         Store.OutputFile file = items.get(position);
         holder.name.setText(file.name);
         holder.meta.setText(file.editionLabel() + " · " + WorldFiles.humanSize(file.size));
-        holder.icon.setImageResource(file.bedrock ? R.drawable.ic_bedrock : R.drawable.ic_java);
+        if (!file.bedrock) {
+            holder.icon.setImageResource(R.drawable.ic_java);
+        } else if (file.chineseKind == com.frenetic.litechunk.sdk.ChineseArchive.Kind.CHINESE_XOR
+                || file.chineseKind == com.frenetic.litechunk.sdk.ChineseArchive.Kind.SECONDARY_UNSUPPORTED) {
+            holder.icon.setImageResource(R.drawable.ic_bedrock_chinese);
+        } else {
+            holder.icon.setImageResource(R.drawable.ic_bedrock);
+        }
 
         // Swiping must be impossible while selecting: the strip and the checkbox fight for the same gesture.
         holder.row.closeNow();

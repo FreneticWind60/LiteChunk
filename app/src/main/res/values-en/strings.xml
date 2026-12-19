@@ -475,4 +475,48 @@
     <string name="ConvertFragment_45">Search versions</string>
 
     <string name="ConvertFragment_46">No matching version</string>
+    <string name="chinese_output">Output as a Chinese Edition save</string>
+    <string name="chinese_output_hint">Available only when a Bedrock target is selected; ordinary Chinese encryption in the input is decrypted automatically, and the output uses ordinary encryption (not secondary encryption).</string>
+
+    <string name="ChineseActions_encrypt_title">Encrypt as Chinese Edition save</string>
+    <string name="ChineseActions_decrypt_title">Decrypt Chinese Edition save</string>
+    <string name="ChineseActions_encrypt_intro">Ordinary encryption uses the default key; you can also enter a custom hexadecimal key. Only world data is processed. Secondary encryption (AES) is not supported.</string>
+    <string name="ChineseActions_decrypt_intro">Ordinary decryption tries the default key, then derives one. If active encryption used a custom key, enter that key. Secondary encryption (AES) is not supported.</string>
+    <string name="ChineseActions_passive_encrypt">Ordinary encryption (default)</string>
+    <string name="ChineseActions_passive_decrypt">Ordinary decryption (detect key automatically)</string>
+    <string name="ChineseActions_active_encrypt">Active encryption (custom hex key)</string>
+    <string name="ChineseActions_active_decrypt">Active decryption (enter original hex key)</string>
+    <string name="ChineseActions_key_hint">Hex key (leave blank to detect)</string>
+    <string name="ChineseActions_encrypt_confirm">Encrypt</string>
+    <string name="ChineseActions_decrypt_confirm">Decrypt</string>
+    <string name="ChineseActions_cancel">Cancel</string>
+    <string name="ChineseActions_ok">OK</string>
+    <string name="ChineseActions_busy">Another file is being processed. Please wait</string>
+    <string name="ChineseActions_wait_conversion">Wait for the current conversion to finish</string>
+    <string name="ChineseActions_invalid_key">Enter a valid hex key (an optional 0x prefix and leading 0 are allowed)</string>
+    <string name="ChineseActions_empty_fallback">No key entered; ordinary encryption will be used</string>
+    <string name="ChineseActions_empty_derive">No key entered; detecting and decrypting automatically</string>
+    <string name="ChineseActions_done">Done: $1</string>
+    <string name="ChineseActions_failed">Operation failed: $1</string>
+    <string name="ChineseActions_encrypting">Encrypting world data…</string>
+    <string name="ChineseActions_decrypting">Decrypting world data…</string>
+    <string name="ChineseActions_secondary_title">This Chinese Edition save uses secondary encryption</string>
+    <string name="ChineseActions_secondary_message">The secondary encryption key for current 0x90 Chinese resource-center saves is not stored in the archive, so the SDK cannot decrypt it offline. Nothing was changed to avoid damaging data. Ordinary 0x80 protection can use “Decrypt Chinese Edition save”.</string>
+
+    <string name="output_edition_chinese">Chinese Edition</string>
+    <string name="output_edition_secondary">Chinese Edition (secondary encryption, per-file conversion not supported)</string>
+    <string name="output_edition_unknown">Bedrock (unknown encryption type)</string>
+
+    <string name="ChineseImport_title">Import Chinese Edition world</string>
+    <string name="ChineseImport_confirm">Shizuku will write this world into the Chinese Edition Minecraft minecraftWorlds directory. Only a new world is added; an existing world with the same name is never overwritten. Continue?</string>
+    <string name="ChineseImport_action">Import</string>
+    <string name="ChineseImport_no_shizuku">Installing and enabling Shizuku is required to import Chinese Edition worlds</string>
+    <string name="ChineseImport_not_running">Start the Shizuku service before importing a Chinese Edition world</string>
+    <string name="ChineseImport_denied">Shizuku permission was not granted; cannot import the Chinese Edition world</string>
+    <string name="ChineseImport_exporting">Exporting world archive…</string>
+    <string name="ChineseImport_importing">Importing Chinese Edition world through Shizuku…</string>
+    <string name="ChineseImport_invalid">Not a valid Bedrock world archive (no level.dat was found, or the archive paths are unsafe).</string>
+    <string name="ChineseImport_exists">A Chinese Edition world with that name already exists: “$1”. No files were overwritten. Rename or remove that world first.</string>
+    <string name="ChineseImport_done">Chinese Edition world imported: $1</string>
+    <string name="ChineseImport_failed">Chinese Edition import failed: $1</string>
 </resources>

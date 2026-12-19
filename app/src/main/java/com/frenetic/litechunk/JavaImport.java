@@ -463,7 +463,7 @@ final class JavaImport {
         });
     }
 
-    private static String exportToDownloads(Context context, File archive, String name) throws IOException {
+    static String exportToDownloads(Context context, File archive, String name) throws IOException {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             throw new NeedsPicker();
         }

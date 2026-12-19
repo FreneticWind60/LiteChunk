@@ -26,11 +26,12 @@ final class Naming {
     static final String TOKEN_NAME = "name";
     static final String TOKEN_EDITION = "edition";
     static final String TOKEN_TIME = "time";
+    static final String TOKEN_ENC = "enc";
 
     /** Every token, in the order used before the user rearranges anything. */
-    static final String[] TOKENS = {TOKEN_NAME, TOKEN_EDITION, TOKEN_TIME};
+    static final String[] TOKENS = {TOKEN_NAME, TOKEN_EDITION, TOKEN_TIME, TOKEN_ENC};
 
-    static final String DEFAULT_ORDER = TOKEN_NAME + "," + TOKEN_EDITION + "," + TOKEN_TIME;
+    static final String DEFAULT_ORDER = TOKEN_NAME + "," + TOKEN_EDITION + "," + TOKEN_TIME + "," + TOKEN_ENC;
     static final String DEFAULT_ENABLED = DEFAULT_ORDER;
     static final String DEFAULT_SEPARATOR = "-";
 
@@ -63,6 +64,12 @@ final class Naming {
             if (isToken(token) && !known.contains(token)) {
                 known.add(token);
             }
+        }
+        // Older builds saved the three original tokens. The password marker is on by default for those upgrades;
+        // after that, its absence from the saved order means the user deliberately switched it off.
+        if (!known.contains(TOKEN_ENC)
+                && !split(read(context, KEY_ORDER, DEFAULT_ORDER)).contains(TOKEN_ENC)) {
+            known.add(TOKEN_ENC);
         }
         return join(known);
     }
@@ -117,11 +124,19 @@ final class Naming {
      * @param timeMillis    when the archive was written.
      */
     static String render(String order, String enabled, String separator,
-                         String sourceName, boolean bedrockTarget, long timeMillis) {
+                          String sourceName, boolean bedrockTarget, long timeMillis) {
+        return render(order, enabled, separator, sourceName, bedrockTarget, timeMillis, false);
+    }
+
+    static String render(String order, String enabled, String separator,
+                         String sourceName, boolean bedrockTarget, long timeMillis, boolean encrypted) {
         Set<String> included = new LinkedHashSet<>(split(enabled));
         List<String> parts = new ArrayList<>();
         for (String token : split(sanitiseOrder(order))) {
             if (!included.contains(token)) {
+                continue;
+            }
+            if (TOKEN_ENC.equals(token) && !(bedrockTarget && encrypted)) {
                 continue;
             }
             String value = valueOf(token, sourceName, bedrockTarget, timeMillis);
@@ -136,8 +151,12 @@ final class Naming {
 
     /** The same rules applied to a sample name, for the preview line and the sheet. */
     static String preview(Context context, String sourceName, boolean bedrockTarget) {
+        return preview(context, sourceName, bedrockTarget, false);
+    }
+
+    static String preview(Context context, String sourceName, boolean bedrockTarget, boolean encrypted) {
         return render(order(context), enabled(context), separator(context), sourceName, bedrockTarget,
-                System.currentTimeMillis());
+                System.currentTimeMillis(), encrypted);
     }
 
     private static String valueOf(String token, String sourceName, boolean bedrockTarget, long timeMillis) {
@@ -148,6 +167,8 @@ final class Naming {
                 return bedrockTarget ? "BE" : "JE";
             case TOKEN_TIME:
                 return new SimpleDateFormat(TIME_PATTERN, Locale.US).format(new Date(timeMillis));
+            case TOKEN_ENC:
+                return bedrockTarget ? "Enc" : "";
             default:
                 return "";
         }
@@ -165,6 +186,8 @@ final class Naming {
                 return Text.get(R.string.Naming_02);
             case TOKEN_TIME:
                 return Text.get(R.string.Naming_03);
+            case TOKEN_ENC:
+                return Text.get(R.string.Naming_10);
             default:
                 return token;
         }
