@@ -1,5 +1,9 @@
 package com.frenetic.litechunk;
 
+import com.frenetic.litechunk.io.Paths;
+import com.frenetic.litechunk.transfer.Store;
+import com.frenetic.litechunk.util.Localization;
+
 import android.app.Application;
 
 import androidx.appcompat.app.AppCompatDelegate;
@@ -32,19 +36,19 @@ public class LiteChunkApp extends Application {
         AppCompatDelegate.setDefaultNightMode(readNightMode(this));
         // Language before anything can read a string: installs the per-process lookup used by the file plumbing and
         // the error mapper, and hands the saved choice to AppCompat so activities come up in the right locale.
-        Language.apply(this);
+        Localization.apply(this);
         Store.get(this).start();
         Paths.output(this);
         Paths.clearFlash(this);
     }
 
-    static int readNightMode(android.content.Context context) {
+    public static int readNightMode(android.content.Context context) {
         int saved = context.getSharedPreferences(PREFS, MODE_PRIVATE)
                 .getInt(KEY_NIGHT_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
         return normalise(saved);
     }
 
-    static void writeNightMode(android.content.Context context, int mode) {
+    public static void writeNightMode(android.content.Context context, int mode) {
         context.getSharedPreferences(PREFS, MODE_PRIVATE)
                 .edit()
                 .putInt(KEY_NIGHT_MODE, normalise(mode))
@@ -52,19 +56,20 @@ public class LiteChunkApp extends Application {
     }
 
     /** Whether the "system may freeze the conversion" hint has already been shown. Asked once per install. */
-    static boolean hasSeenBackgroundHint(android.content.Context context) {
+    public static boolean hasSeenBackgroundHint(android.content.Context context) {
         return context.getSharedPreferences(PREFS, MODE_PRIVATE)
                 .getBoolean(KEY_BACKGROUND_HINT, false);
     }
 
-    static void markBackgroundHintSeen(android.content.Context context) {
+    public static void markBackgroundHintSeen(android.content.Context context) {
         context.getSharedPreferences(PREFS, MODE_PRIVATE)
                 .edit()
                 .putBoolean(KEY_BACKGROUND_HINT, true)
                 .apply();
     }
 
-    /** Next value in the follow system -> light -> dark -> follow system cycle. */    static int nextNightMode(int current) {
+    /** Next value in the follow system -> light -> dark -> follow system cycle. */
+    public static int nextNightMode(int current) {
         switch (normalise(current)) {
             case AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM:
                 return AppCompatDelegate.MODE_NIGHT_NO;
@@ -75,14 +80,14 @@ public class LiteChunkApp extends Application {
         }
     }
 
-    static String describeNightMode(int mode) {
+    public static String describeNightMode(int mode) {
         switch (normalise(mode)) {
             case AppCompatDelegate.MODE_NIGHT_NO:
-                return Text.get(R.string.LiteChunkApp_01);
+                return Localization.get(R.string.LiteChunkApp_01);
             case AppCompatDelegate.MODE_NIGHT_YES:
-                return Text.get(R.string.LiteChunkApp_02);
+                return Localization.get(R.string.LiteChunkApp_02);
             default:
-                return Text.get(R.string.LiteChunkApp_03);
+                return Localization.get(R.string.LiteChunkApp_03);
         }
     }
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>使用文档 — LiteChunk</title>
-  <meta name="description" content="LiteChunk 的安装、导入、转换、导出步骤，以及常见问题与已知局限。">
+  <meta name="description" content="LiteChunk 的安装、导入、转换、导出步骤，以及实时读取自仓库的常见问题与已知局限。">
   <meta name="theme-color" content="#f5f8f5">
 
   <script>
@@ -251,97 +251,31 @@
 
         <section id="faq">
           <h2>常见问题</h2>
-          <div class="faq">
-            <details>
-              <summary>存档会被上传到服务器吗？</summary>
-              <div class="faq__body">
-                <p>不会。转换完全在本机完成，引擎随安装包一起分发。整个应用只有「检查更新」一处网络请求，取不到就明说取不到。</p>
-              </div>
-            </details>
-
-            <details>
-              <summary>转换要多久？</summary>
-              <div class="faq__body">
-                <p>取决于存档大小与设备。几十 MB 的存档通常在几十秒内，几 GB 的大存档会到十几分钟。</p>
-                <p>事实上，对比 <a class="link-arrow" href="https://chunkoid.top" style="display:inline-flex" target="_blank">同类软件</a>，LiteChunk 的转换速度确实稍有逊色。这往往并非源于您的设备性能不足，转换期间内存占用很难接近设备上限（不是我不想要内存啊实在是受限于 ART 沟槽的性能调度）。所以请您耐心等待，或者通过小窗/分屏方式给软件保活，这样您就可以在漫长的转换过程中挑战一些有趣的数学难题，不再关注这件事情了（？）。</p>
-              </div>
-            </details>
-
-            <details>
-              <summary>为什么切到后台进度就停了？</summary>
-              <div class="faq__body">
-                <p>切到后台，电池优化策略可能阻止软件正常运行。您可以通过分屏/小窗的方式，保证您时时刻刻能够看到转换进度，这样，您就可以边转换边干其他事情了。</p>
-              </div>
-            </details>
-
-            <details>
-              <summary>输出文件在哪？为什么在文件管理器里找不到？</summary>
-              <div class="faq__body">
-                <p>在 <code>Android/data/com.frenetic.litechunk/output/</code>。Android 11 之后系统限制了对这个目录的访问，用应用内的「导出」另存一份最省事。</p>
-              </div>
-            </details>
-
-            <details>
-              <summary>转换好的 Java 存档怎么放进启动器？</summary>
-              <div class="faq__body">
-                <p>
-                  在文件页或转换页的输出上点「导入」，应用会列出设备里已安装的 Java 版启动器，并按各自能做到的方式交付：
-                  <strong>FCL</strong> 的游戏目录在共享存储，授权一次后直接写进去（可选共享 <code>saves</code> 或某个版本的隔离 <code>saves</code>）；
-                  <strong>ZL2 / PojavLauncher</strong> 的目录在 <code>Android/data</code> 里，装了 Shizuku 并授权后同样直写，否则导出到 <code>Download/LiteChunk/</code> 并给出在该启动器里导入的步骤。
-                </p>
-                <p>
-                  没有检测到启动器时，面板里只剩「只导出 .zip」——同样的文件也可以直接在启动器的文件选择器里从「LiteChunk output」拿到，不需要先另存。
-                  写入之后通常要切回启动器刷新一次（或重启启动器），存档才会出现在列表里。
-                </p>
-              </div>
-            </details>
-
-            <details>
-              <summary>能转换网易版的存档吗？</summary>
-              <div class="faq__body">
-                <p>不能。LiteChunk 只处理标准 Java 版与基岩版存档，网易版用了自己的加密与结构，不在支持范围内。</p>
-                <p>要想转换网易版，这边还是推荐您选择 <span class="link-card__go">Chunkoid</span> 喵</p>
-              </div>
-            </details>
-
-            <details>
-              <summary>转换后有些生物没跟过去？</summary>
-              <div class="faq__body">
-                <p>实体转换从 Build4 开始支持，仍在补齐。会跟着走的有：装备与坐骑装备、外观变体（羊毛色、马毛色与斑纹、猫狗品种、兔子毛色、热带鱼花纹等）、项圈与坐下、村民的职业等级与交易清单、容器里的物品、拴绳、骑乘关系、掉落物与经验球；船按木种还原，史莱姆与岩浆怪的体型、马的速度与跳跃力、物品展示框与荧光展示框、下落中的方块、玩家模型（转成基岩的 NPC）也都在。</p>
-                <p>还会丢的：生物骑生物只有基岩允许的那部分（马、猪、骆驼、驴的座位只认玩家，Java 里的「猪在马上」过去后骑手会站到旁边）；跨越区块边界的骑乘关系配不上，两个实体都在只是没骑上；数据包函数里的粒子不随存档走，只有命令方块与命令方块矿车里的会被改写；幻术师、刷怪笼矿车在基岩版没有对应实体；盔甲架的姿势（基岩只有 14 个固定姿势）与玩家模型的皮肤（NPC 只有固定皮肤）跟不过去。</p>
-                <p>具体每个版本补了什么，看 <a class="link-arrow" href="log.html" style="display:inline-flex">更新日志</a>。</p>
-              </div>
-            </details>
-
-            <details>
-              <summary>为什么两次转换，实体的顺序不一样？</summary>
-              <div class="faq__body">
-                <p>实体记录的写入顺序每次都可能不同，这是引擎的并行调度决定的。游戏不依赖这个顺序，不影响游玩。</p>
-              </div>
-            </details>
-
-            <details>
-              <summary>转换后进游戏方块变成空气 / 存档打不开？</summary>
-              <div class="faq__body">
-                <p>先确认源存档开了哪些实验性玩法 —— 新方块在旧目标版本里不存在，会变成空气。其次用「存档详情」看一下版本声明对不对。</p>
-                <p>目标版本尽量选得比源版本新，或者至少同级。</p>
-              </div>
-            </details>
-
-            <details>
-              <summary>怎么换语言？</summary>
-              <div class="faq__body">
-                <p>「关于 → 语言」里可以在简体中文、English、日本語之间切换，默认跟随系统。</p>
-              </div>
-            </details>
+          <p>
+            常见问题实时读取仓库的
+            <a href="https://github.com/FreneticWind60/LiteChunk/blob/main/docs/faq.md" target="_blank"
+              rel="noopener">docs/faq.md</a>，内容和仓库保持一致。
+            <span class="toolbar__hint" id="faqHint">正在读取…</span>
+          </p>
+          <div id="faqRoot">
+            <div class="skeleton"><div></div><div></div><div></div></div>
           </div>
+          <noscript>
+            <div class="callout">
+              <h3>需要开启 JavaScript</h3>
+              <p>这个页面在浏览器里读取仓库的 faq.md 再渲染。没有脚本也能看，直接去仓库：</p>
+              <a class="btn btn--primary btn--sm"
+                href="https://github.com/FreneticWind60/LiteChunk/blob/main/docs/faq.md"
+                target="_blank" rel="noopener">打开 docs/faq.md</a>
+            </div>
+          </noscript>
         </section>
 
         <section id="limits">
           <h2>已知局限</h2>
           <p>写在这里是为了让你提前知道，而不是转完才发现。</p>
           <ul class="checklist">
-            <li>只支持标准 Java 版 / 基岩版存档，网易版存档不行。</li>
+            <li>普通中国版（网易）存档已支持识别、解密与加密（<code>0x80</code> XOR）；资源中心二次加密（<code>0x90</code>）只能识别。</li>
             <li>不支持分卷压缩包与加密压缩包。</li>
             <li>大存档受手机可用内存限制，转换期间需要留在前台。</li>
             <li>骑手与载具跨越区块边界时可能不配对；玩家自己拴的绳子挂不上。</li>

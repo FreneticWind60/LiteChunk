@@ -187,6 +187,7 @@
     <string name="Importers_02">未检测到 Java 版启动器，已改为分享</string>
     <string name="Importers_03">导入到游戏</string>
     <string name="Importers_04">导入失败：</string>
+    <string name="Importers_preparing">正在准备可导入的存档…</string>
     <string name="Importers_05">分享存档</string>
     <string name="Importers_06">分享失败：</string>
     <string name="Inbox_01">已忽略</string>
@@ -452,7 +453,6 @@
     <string name="ConvertFragment_46">没有匹配的版本</string>
     <string name="Naming_10">加密标记（Enc）</string>
     <string name="chinese_output">输出为中国版存档</string>
-    <string name="chinese_output_hint">仅在选中基岩版目标时可用；中国版普通加密输入会自动解密，输出普通加密（不处理二次加密）。</string>
 
     <string name="ChineseActions_encrypt_title">加密为中国版存档</string>
     <string name="ChineseActions_decrypt_title">解密中国版存档</string>
@@ -476,15 +476,15 @@
     <string name="ChineseActions_failed">操作失败：$1</string>
     <string name="ChineseActions_encrypting">正在加密世界数据…</string>
     <string name="ChineseActions_decrypting">正在解密世界数据…</string>
-    <string name="ChineseActions_secondary_title">该中国版存档使用了二次加密</string>
-    <string name="ChineseActions_secondary_message">当前 0x90 中国版资源中心存档的二次加密密钥不在存档中，SDK 无法离线解密；为避免损坏数据，本次未执行操作。普通 0x80 保护可以使用“解密中国版存档”。</string>
+    <string name="ChineseActions_secondary_title">此存档需要二次解密（暂不支持）</string>
+    <string name="ChineseActions_secondary_message">检测到中国版二次加密（0x90）。当前版本仅支持普通加密（0x80），无法转换、解密或重新加密此存档，本次未修改文件。</string>
 
     <string name="output_edition_chinese">中国版</string>
     <string name="output_edition_secondary">中国版（二次加密，暂不支持逐档转换）</string>
     <string name="output_edition_unknown">基岩版（加密类型未知）</string>
 
     <string name="ChineseImport_title">导入中国版世界</string>
-    <string name="ChineseImport_confirm">将通过 Shizuku 把世界写入中国版 Minecraft 的 minecraftWorlds 目录。只新增世界，不会覆盖同名世界。是否继续？</string>
+    <string name="ChineseImport_confirm">将用转换结果替换所选存档的 db 与 level.dat；原存档内容会先备份，其他存档保留。</string>
     <string name="ChineseImport_action">导入</string>
     <string name="ChineseImport_no_shizuku">导入中国版需要安装并启用 Shizuku</string>
     <string name="ChineseImport_not_running">请先启动 Shizuku 服务后再导入中国版</string>
@@ -495,4 +495,26 @@
     <string name="ChineseImport_exists">中国版已存在同名世界“$1”。本次未覆盖任何文件，请先改名或删除该世界。</string>
     <string name="ChineseImport_done">已导入中国版世界：$1</string>
     <string name="ChineseImport_failed">导入中国版失败：$1</string>
+    <string name="ChineseImport_no_game">未安装中国版 Minecraft</string>
+    <string name="ChineseImport_launched">已交给中国版游戏导入，请在游戏内完成确认</string>
+    <string name="ChineseImport_pick_title">选择要夺舍的中国版存档</string>
+    <string name="ChineseImport_pick_subtitle">用转换结果替换所选存档的 db 与 level.dat。原存档内容会先备份，其他存档保留。</string>
+    <string name="ChineseImport_no_worlds">没有找到中国版存档。请先在游戏里创建或进入一个世界，再回来导入。</string>
+    <string name="ChineseImport_reading">正在读取中国版存档列表…</string>
+    <string name="ChineseImport_done_title">迁移已完成，请进入游戏确认</string>
+    <string name="ChineseImport_done_message">导入完成。存档“$1”已写入转换结果。</string>
+    <string name="ChineseImport_warning">进入游戏后，必须先备份导入的存档，再在备份出的存档中游玩；不备份直接游玩原存档，由此造成的存档及存档文件夹损坏概不负责。</string>
+    <string name="ChineseImport_backup_yes">备份原存档</string>
+    <string name="ChineseImport_backup_no">不备份</string>
+    <string name="ChineseImport_backup_skipped">未备份原存档（已保留为 .bak 目录）。</string>
+    <string name="ChineseImport_backup_saved">已备份：$1</string>
+    <string name="ChineseImport_manual_bak">原目录已保留为 $1，系统限制无法自动删除，可稍后手动清理。</string>
+    <string name="ChineseImport_launch">立即进入游戏</string>
+    <string name="ChineseImport_launch_later">稍后自己打开</string>
+    <string name="ChineseImport_launch_failed">无法自动打开中国版，请手动启动。</string>
+    <string name="ChineseImport_activate_title">需要激活 minecraftWorlds</string>
+    <string name="ChineseImport_activate_message">中国版的存档目录（minecraftWorlds）尚未激活。LiteChunk 将重建该目录以完成导入。\n\n这是对游戏私有目录的结构性修改，操作失败可能影响已有存档。请先确认中国版游戏已完全关闭。</string>
+    <string name="ChineseImport_activate_ok">继续激活</string>
+    <string name="ChineseImport_keeping">正在保留夺舍存档备份…</string>
+    <string name="ChineseImport_backup_failed">迁移已完成，但处理夺舍存档备份失败。原存档仍保留在原处：$1</string>
 </resources>

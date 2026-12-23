@@ -229,8 +229,22 @@
   }
 
   /* ---------------- 更新日志：拉 VERSION.md 并渲染 ---------------- */
-  var VERSION_URL = 'https://raw.githubusercontent.com/FreneticWind60/LiteChunk/main/VERSION.md';
-  var VERSION_PAGE = 'https://github.com/FreneticWind60/LiteChunk/blob/main/VERSION.md';
+  /* 数据源：LiteChunk 与 ChunkBridge SDK 各自仓库 main 分支的 VERSION.md */
+  var LOG_SOURCES = [
+    {
+      name: 'LiteChunk',
+      url: 'https://raw.githubusercontent.com/FreneticWind60/LiteChunk/main/VERSION.md',
+      page: 'https://github.com/FreneticWind60/LiteChunk/blob/main/VERSION.md'
+    },
+    {
+      name: 'ChunkBridge SDK',
+      url: 'https://raw.githubusercontent.com/FreneticWind60/ChunkBridge/main/VERSION.md',
+      page: 'https://github.com/FreneticWind60/ChunkBridge/blob/main/VERSION.md'
+    }
+  ];
+  /* 使用文档页：常见问题从仓库 docs/faq.md 读取 */
+  var FAQ_URL = 'https://raw.githubusercontent.com/FreneticWind60/LiteChunk/main/docs/faq.md';
+  var FAQ_PAGE = 'https://github.com/FreneticWind60/LiteChunk/blob/main/docs/faq.md';
 
   function esc(s) {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -362,16 +376,27 @@
         '<p>更新日志直接从 GitHub 仓库读取，需要网络连通。刚才的错误：' +
         esc(String(err && err.message ? err.message : err)) + '。</p>' +
         '<p>可以直接去仓库看最新内容。</p>' +
-        '<a class="btn btn--primary btn--sm" href="' + VERSION_PAGE + '" target="_blank" rel="noopener">' +
-        '在 GitHub 打开 VERSION.md</a></div>';
+        LOG_SOURCES.map(function (s) {
+          return '<a class="btn btn--primary btn--sm" href="' + s.page +
+            '" target="_blank" rel="noopener">打开 ' + esc(s.name) + ' 的 VERSION.md</a>';
+        }).join(' ') + '</div>';
       if (hint) hint.textContent = '读取失败';
     }
 
-    function paint(md) {
-      var res = renderLog(md);
-      mount.innerHTML = '<div class="log">' + res.html + '</div>' +
-        '<details class="log__raw"><summary>查看原始 Markdown</summary><pre>' +
-        esc(res.raw) + '</pre></details>';
+    function paint(results) {
+      var html = '';
+      results.forEach(function (r, idx) {
+        var res = renderLog(r.md);
+        html += '<section class="log__source" id="logsrc-' + idx + '">' +
+          '<h2>' + inline(r.src.name) + '</h2>' +
+          '<p class="log__src-meta">读取自 <a href="' + r.src.page +
+          '" target="_blank" rel="noopener">仓库 VERSION.md</a></p>' +
+          res.html +
+          '<details class="log__raw"><summary>查看原始 Markdown</summary><pre>' +
+          esc(res.raw) + '</pre></details>' +
+          '</section>';
+      });
+      mount.innerHTML = '<div class="log">' + html + '</div>';
     }
 
     function load() {
@@ -379,22 +404,45 @@
       if (hint) hint.textContent = '正在读取…';
       if (refresh) refresh.disabled = true;
 
-      // 加时间戳绕开 raw.githubusercontent.com 的 CDN 缓存
-      fetch(VERSION_URL + '?t=' + Date.now(), { cache: 'no-store' })
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.text();
-        })
-        .then(function (md) {
-          cached = md;
-          paint(md);
+      // 每个源独立失败：成功的照常渲染，失败的单独提示
+      var jobs = LOG_SOURCES.map(function (src) {
+        // 加时间戳绕开 raw.githubusercontent.com 的 CDN 缓存
+        return fetch(src.url + '?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+          })
+          .then(function (md) { return { src: src, md: md, error: null }; })
+          .catch(function (err) {
+            return { src: src, md: null, error: String(err && err.message ? err.message : err) };
+          });
+      });
+
+      Promise.all(jobs)
+        .then(function (results) {
+          var ok = results.filter(function (r) { return !r.error; });
+          var bad = results.filter(function (r) { return r.error; });
+
+          if (!ok.length) {
+            showError(new Error(bad.map(function (r) { return r.src.name + ': ' + r.error; }).join('；')));
+            return;
+          }
+
+          cached = ok;
+          paint(ok);
+          bad.forEach(function (r) {
+            mount.insertAdjacentHTML('beforeend',
+              '<div class="callout"><p>' + esc(r.src.name) + ' 读取失败（' + esc(r.error) +
+              '），可直接去 <a href="' + r.src.page + '" target="_blank" rel="noopener">仓库查看</a>。</p></div>');
+          });
+
           if (hint) {
             var d = new Date();
             var p = function (n) { return (n < 10 ? '0' : '') + n; };
-            hint.textContent = '同步于 ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ' · ' + md.length + ' 字符';
+            hint.textContent = '同步于 ' + p(d.getHours()) + ':' + p(d.getMinutes()) +
+              ' · ' + ok.map(function (r) { return r.md.length; }).join(' + ') + ' 字符';
           }
         })
-        .catch(showError)
         .then(function () {
           if (refresh) refresh.disabled = false;
         });
@@ -414,6 +462,105 @@
     load();
   }
 
+  /* ---------------- 使用文档页：拉 docs/faq.md 并渲染 ---------------- */
+  function initDocFaq() {
+    var mount = $('#faqRoot');
+    if (!mount) return;
+
+    var hint = $('#faqHint');
+
+    function render(md) {
+      var lines = md.replace(/\r\n/g, '\n').split('\n');
+      var html = '';
+      var i = 0;
+      var inBody = false;
+      var openList = false;
+
+      function closeList() {
+        if (openList) { html += '</ul>'; openList = false; }
+      }
+      function closeBody() {
+        closeList();
+        if (inBody) { html += '</div></details>'; inBody = false; }
+      }
+
+      while (i < lines.length) {
+        var line = lines[i].trim();
+        if (!line) { i++; continue; }
+
+        var h = line.match(/^(#{1,6})\s+(.*)$/);
+        if (h) {
+          closeBody();
+          if (h[1].length === 1) { i++; continue; } // 文档大标题页面里已有
+          html += '<h3>' + inline(h[2]) + '</h3>';
+          i++;
+          continue;
+        }
+
+        // 「**Q：……**」整行加粗的问题 → 折叠面板
+        var q = line.match(/^\*\*(.+)\*\*$/);
+        if (q && /^Q[:：]/.test(q[1])) {
+          closeBody();
+          html += '<details><summary>' + inline(q[1]) + '</summary><div class="faq__body">';
+          inBody = true;
+          i++;
+          continue;
+        }
+
+        if (!inBody) {
+          // 问题之外的说明性段落（如分组引导句）
+          html += '<p>' + inline(line) + '</p>';
+          i++;
+          continue;
+        }
+
+        if (/^[-*]\s+/.test(line)) {
+          if (!openList) { html += '<ul>'; openList = true; }
+          html += '<li>' + inline(line.replace(/^[-*]\s+/, '')) + '</li>';
+          i++;
+          continue;
+        }
+
+        closeList();
+        html += '<p>' + inline(line) + '</p>';
+        i++;
+      }
+      closeBody();
+      return html;
+    }
+
+    function load() {
+      mount.innerHTML = '<div class="skeleton"><div></div><div></div><div></div></div>';
+      if (hint) hint.textContent = '正在读取…';
+
+      fetch(FAQ_URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text();
+        })
+        .then(function (md) {
+          mount.innerHTML = '<div class="faq">' + render(md) + '</div>';
+          if (hint) {
+            var d = new Date();
+            var p = function (n) { return (n < 10 ? '0' : '') + n; };
+            hint.textContent = '同步于 ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ' · ' + md.length + ' 字符';
+          }
+        })
+        .catch(function (err) {
+          mount.innerHTML =
+            '<div class="callout">' +
+            '<h3>没能取到 FAQ</h3>' +
+            '<p>常见问题从 GitHub 仓库读取，需要网络连通。刚才的错误：' +
+            esc(String(err && err.message ? err.message : err)) + '。</p>' +
+            '<a class="btn btn--primary btn--sm" href="' + FAQ_PAGE + '" target="_blank" rel="noopener">' +
+            '在 GitHub 打开 faq.md</a></div>';
+          if (hint) hint.textContent = '读取失败';
+        });
+    }
+
+    load();
+  }
+
   /* ---------------- 启动 ---------------- */
   function boot() {
     initTheme();
@@ -424,6 +571,7 @@
     initCopy();
     initYear();
     initLog();
+    initDocFaq();
   }
 
   if (document.readyState === 'loading') {

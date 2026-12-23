@@ -26,6 +26,7 @@
     -->
     <queries>
         <package android:name="com.mojang.minecraftpe" />
+        <package android:name="com.netease.x19" />
         <package android:name="net.kdt.pojavlaunch" />
         <package android:name="com.tungsten.fcl" />
         <package android:name="com.tungsten.fclauncher" />
@@ -48,7 +49,7 @@
         android:theme="@style/Theme.LiteChunk">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.frenetic.litechunk.ui.MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:screenOrientation="portrait"
@@ -73,7 +74,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:label="@string/import_label"
-            android:targetActivity=".MainActivity">
+            android:targetActivity="com.frenetic.litechunk.ui.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <action android:name="android.intent.action.SEND_MULTIPLE" />
@@ -100,18 +101,18 @@
              boundary and a hard cancel. That service comes from the SDK's manifest and is merged here. -->
 
         <activity
-            android:name=".AboutActivity"
+            android:name="com.frenetic.litechunk.ui.AboutActivity"
             android:exported="false"
             android:label="@string/action_about"
-            android:parentActivityName=".MainActivity"
+            android:parentActivityName="com.frenetic.litechunk.ui.MainActivity"
             android:screenOrientation="portrait" />
 
         <!-- Reads and rewrites level.dat. Not exported: worlds only come from this app's own output folder. -->
         <activity
-            android:name=".LevelActivity"
+            android:name="com.frenetic.litechunk.ui.LevelActivity"
             android:exported="false"
             android:label="@string/action_details"
-            android:parentActivityName=".MainActivity"
+            android:parentActivityName="com.frenetic.litechunk.ui.MainActivity"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
 
@@ -131,7 +132,7 @@
             DOCUMENTS_PROVIDER action, which is how the picker discovers the root.
         -->
         <provider
-            android:name=".OutputProvider"
+            android:name="com.frenetic.litechunk.io.OutputProvider"
             android:authorities="${applicationId}.documents"
             android:exported="true"
             android:grantUriPermissions="true"

@@ -992,6 +992,16 @@ code {
 
 .log { display: grid; gap: 16px; margin-top: 26px; }
 
+.log__source { margin-top: 18px; }
+.log__source h2 {
+  font-size: 21px;
+  letter-spacing: -.015em;
+  scroll-margin-top: 88px;
+}
+.log__src-meta { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.log__src-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.log__source .log { margin-top: 14px; }
+
 .log__item {
   position: relative;
   display: grid;

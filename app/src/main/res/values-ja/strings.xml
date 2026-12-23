@@ -202,6 +202,7 @@
     <string name="Importers_02">Java 版ランチャーが見つからないため共有に切り替えました</string>
     <string name="Importers_03">ゲームで開く</string>
     <string name="Importers_04">取り込みに失敗：</string>
+    <string name="Importers_preparing">取り込み可能なセーブを準備しています…</string>
     <string name="Importers_05">ワールドを共有</string>
     <string name="Importers_06">共有に失敗：</string>
 
@@ -476,7 +477,6 @@
 
     <string name="ConvertFragment_46">一致するバージョンがありません</string>
     <string name="chinese_output">中国版のワールドとして出力</string>
-    <string name="chinese_output_hint">ベッドロック版の変換先を選んだときのみ使用できます。中国版の通常暗号化を入力すると自動で復号し、通常暗号化で出力します（二重暗号化は処理しません）。</string>
 
     <string name="ChineseActions_encrypt_title">中国版のワールドとして暗号化</string>
     <string name="ChineseActions_decrypt_title">中国版のワールドを復号</string>
@@ -500,15 +500,15 @@
     <string name="ChineseActions_failed">操作に失敗しました：$1</string>
     <string name="ChineseActions_encrypting">ワールドデータを暗号化中…</string>
     <string name="ChineseActions_decrypting">ワールドデータを復号中…</string>
-    <string name="ChineseActions_secondary_title">この中国版データには二重暗号化が使われています</string>
-    <string name="ChineseActions_secondary_message">現在の 0x90 中国版リソースセンターのデータは二重暗号化キーをアーカイブ内に持たないため、SDK ではオフライン復号できません。破損を防ぐため何も変更しませんでした。通常の 0x80 保護には「中国版のワールドを復号」を使用できます。</string>
+    <string name="ChineseActions_secondary_title">二重復号が必要です（未対応）</string>
+    <string name="ChineseActions_secondary_message">このアーカイブには中国版の二重暗号化（0x90）が使われています。現在は通常暗号化（0x80）のみ対応しており、変換・復号・再暗号化はできません。ファイルは変更されていません。</string>
 
     <string name="output_edition_chinese">中国版</string>
     <string name="output_edition_secondary">中国版（二重暗号化・ファイル単位の変換は未対応）</string>
     <string name="output_edition_unknown">ベッドロック版（暗号化の種類が不明）</string>
 
     <string name="ChineseImport_title">中国版ワールドをインポート</string>
-    <string name="ChineseImport_confirm">Shizuku を使って、このワールドを中国版 Minecraft の minecraftWorlds に書き込みます。同名のワールドは上書きせず、新しいものだけを追加します。続けますか？</string>
+    <string name="ChineseImport_confirm">変換結果の db と level.dat で選択したワールドを置き換えます。元の内容は先にバックアップされ、他のワールドは保持されます。</string>
     <string name="ChineseImport_action">インポート</string>
     <string name="ChineseImport_no_shizuku">中国版のインポートには Shizuku のインストールと有効化が必要です</string>
     <string name="ChineseImport_not_running">中国版をインポートする前に Shizuku サービスを開始してください</string>
@@ -519,4 +519,26 @@
     <string name="ChineseImport_exists">同じ名前の中国版ワールドは既に存在します：「$1」。ファイルは上書きされていません。名前を変更するか、既存のワールドを削除してください。</string>
     <string name="ChineseImport_done">中国版ワールドをインポートしました：$1</string>
     <string name="ChineseImport_failed">中国版のインポートに失敗しました：$1</string>
+    <string name="ChineseImport_no_game">中国版 Minecraft がインストールされていません</string>
+    <string name="ChineseImport_launched">中国版のインポート画面を開きました。ゲーム内で完了してください</string>
+    <string name="ChineseImport_pick_title">置き換える中国版ワールドを選択</string>
+    <string name="ChineseImport_pick_subtitle">変換結果の db と level.dat で選択したワールドを置き換えます。元の内容は先にバックアップされ、他のワールドは保持されます。</string>
+    <string name="ChineseImport_no_worlds">中国版のワールドが見つかりません。先にゲームでワールドを作成または開始してから、もう一度インポートしてください。</string>
+    <string name="ChineseImport_reading">中国版のワールド一覧を読み込み中…</string>
+    <string name="ChineseImport_done_title">移行が完了しました。ゲームで確認してください</string>
+    <string name="ChineseImport_done_message">インポートが完了しました。ワールド「$1」に変換結果を書き込みました。</string>
+    <string name="ChineseImport_warning">ゲームに入ったら、必ずまずインポートしたワールドのバックアップを作り、そのバックアップで遊んでください。バックアップせずに元のワールドで遊んだ場合、ワールドおよびそのフォルダの破損について当方は一切責任を負いません。</string>
+    <string name="ChineseImport_backup_yes">元のワールドをバックアップ</string>
+    <string name="ChineseImport_backup_no">バックアップしない</string>
+    <string name="ChineseImport_backup_skipped">元のワールドはバックアップされていません（.bak ディレクトリとして残っています）。</string>
+    <string name="ChineseImport_backup_saved">バックアップ済み：$1</string>
+    <string name="ChineseImport_manual_bak">元のディレクトリは $1 として残っています。システムの制限で自動削除できないため、必要なら後で手動で削除してください。</string>
+    <string name="ChineseImport_launch">今すぐゲームを開く</string>
+    <string name="ChineseImport_launch_later">後で自分で開く</string>
+    <string name="ChineseImport_launch_failed">中国版を自動起動できませんでした。手動で起動してください。</string>
+    <string name="ChineseImport_activate_title">minecraftWorlds のアクティベーションが必要</string>
+    <string name="ChineseImport_activate_message">中国版のセーブディレクトリ（minecraftWorlds）がまだアクティブではありません。インポートを完了するため、LiteChunk がこのディレクトリを再構築します。\n\nこれはゲームのプライベートディレクトリへの構造的な変更であり、失敗すると既存のセーブに影響する可能性があります。必ず中国版ゲームを完全に終了してから続行してください。</string>
+    <string name="ChineseImport_activate_ok">アクティベーションを続行</string>
+    <string name="ChineseImport_keeping">置き換え前のワールドをバックアップ中…</string>
+    <string name="ChineseImport_backup_failed">移行は完了しましたが、置き換え前のワールドのバックアップ処理に失敗しました。元のワールドはそのまま残っています：$1</string>
 </resources>

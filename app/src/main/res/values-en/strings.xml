@@ -202,6 +202,7 @@
     <string name="Importers_02">No Java launcher found, sharing instead</string>
     <string name="Importers_03">Open in the game</string>
     <string name="Importers_04">Import failed: </string>
+    <string name="Importers_preparing">Preparing the save for import…</string>
     <string name="Importers_05">Share save</string>
     <string name="Importers_06">Share failed: </string>
 
@@ -476,7 +477,6 @@
 
     <string name="ConvertFragment_46">No matching version</string>
     <string name="chinese_output">Output as a Chinese Edition save</string>
-    <string name="chinese_output_hint">Available only when a Bedrock target is selected; ordinary Chinese encryption in the input is decrypted automatically, and the output uses ordinary encryption (not secondary encryption).</string>
 
     <string name="ChineseActions_encrypt_title">Encrypt as Chinese Edition save</string>
     <string name="ChineseActions_decrypt_title">Decrypt Chinese Edition save</string>
@@ -500,15 +500,15 @@
     <string name="ChineseActions_failed">Operation failed: $1</string>
     <string name="ChineseActions_encrypting">Encrypting world data…</string>
     <string name="ChineseActions_decrypting">Decrypting world data…</string>
-    <string name="ChineseActions_secondary_title">This Chinese Edition save uses secondary encryption</string>
-    <string name="ChineseActions_secondary_message">The secondary encryption key for current 0x90 Chinese resource-center saves is not stored in the archive, so the SDK cannot decrypt it offline. Nothing was changed to avoid damaging data. Ordinary 0x80 protection can use “Decrypt Chinese Edition save”.</string>
+    <string name="ChineseActions_secondary_title">Secondary decryption required (not supported yet)</string>
+    <string name="ChineseActions_secondary_message">This archive uses Chinese Edition secondary encryption (0x90). Current releases support only ordinary encryption (0x80) and cannot convert, decrypt or re-encrypt this save. No files were changed.</string>
 
     <string name="output_edition_chinese">Chinese Edition</string>
     <string name="output_edition_secondary">Chinese Edition (secondary encryption, per-file conversion not supported)</string>
     <string name="output_edition_unknown">Bedrock (unknown encryption type)</string>
 
     <string name="ChineseImport_title">Import Chinese Edition world</string>
-    <string name="ChineseImport_confirm">Shizuku will write this world into the Chinese Edition Minecraft minecraftWorlds directory. Only a new world is added; an existing world with the same name is never overwritten. Continue?</string>
+    <string name="ChineseImport_confirm">The converted db and level.dat will replace the selected world. Its current contents are backed up first; all other worlds are kept.</string>
     <string name="ChineseImport_action">Import</string>
     <string name="ChineseImport_no_shizuku">Installing and enabling Shizuku is required to import Chinese Edition worlds</string>
     <string name="ChineseImport_not_running">Start the Shizuku service before importing a Chinese Edition world</string>
@@ -519,4 +519,26 @@
     <string name="ChineseImport_exists">A Chinese Edition world with that name already exists: “$1”. No files were overwritten. Rename or remove that world first.</string>
     <string name="ChineseImport_done">Chinese Edition world imported: $1</string>
     <string name="ChineseImport_failed">Chinese Edition import failed: $1</string>
+    <string name="ChineseImport_no_game">Chinese Edition Minecraft is not installed</string>
+    <string name="ChineseImport_launched">Opening the Chinese Edition importer; finish the import in the game</string>
+    <string name="ChineseImport_pick_title">Choose a Chinese Edition world to replace</string>
+    <string name="ChineseImport_pick_subtitle">The converted db and level.dat will replace the selected world. Its current contents are backed up first; all other worlds are kept.</string>
+    <string name="ChineseImport_no_worlds">No Chinese Edition worlds found. Create or enter a world in the game, then come back to import.</string>
+    <string name="ChineseImport_reading">Reading Chinese Edition worlds…</string>
+    <string name="ChineseImport_done_title">Migration complete — check it in the game</string>
+    <string name="ChineseImport_done_message">Import complete. The converted result has been written to world “$1”.</string>
+    <string name="ChineseImport_warning">After entering the game you MUST first back up the imported world and then play in the backup copy. If you play the original world without backing it up first, we are not responsible for any damage to the world or its folder.</string>
+    <string name="ChineseImport_backup_yes">Back up the original world</string>
+    <string name="ChineseImport_backup_no">Skip backup</string>
+    <string name="ChineseImport_backup_skipped">The original world was not backed up (it remains as a .bak directory).</string>
+    <string name="ChineseImport_backup_saved">Backed up: $1</string>
+    <string name="ChineseImport_manual_bak">The original directory remains as $1; system limits prevent deleting it automatically, remove it manually later if you wish.</string>
+    <string name="ChineseImport_launch">Open the game now</string>
+    <string name="ChineseImport_launch_later">Open it later myself</string>
+    <string name="ChineseImport_launch_failed">Could not launch the Chinese Edition automatically; please start it manually.</string>
+    <string name="ChineseImport_activate_title">minecraftWorlds needs activation</string>
+    <string name="ChineseImport_activate_message">The Chinese Edition save directory (minecraftWorlds) is not activated yet. LiteChunk will rebuild that directory to complete the import.\n\nThis is a structural change to the game\'s private directory; a failure could affect existing saves. Make sure the Chinese Edition game is fully closed first.</string>
+    <string name="ChineseImport_activate_ok">Continue activation</string>
+    <string name="ChineseImport_keeping">Saving the replaced world backup…</string>
+    <string name="ChineseImport_backup_failed">Migration is complete, but the replaced world backup could not be processed. The original is still in place: $1</string>
 </resources>

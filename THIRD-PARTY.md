@@ -40,8 +40,7 @@ Corporation，MIT 许可），按 24dp / viewBox 16 的规格重新导出为 And
 ## 不包含在本仓库中的内容
 
 - Minecraft 的任何资源或代码。本项目与 Mojang Studios、Microsoft 无关，Minecraft 是 Mojang Studios 的商标。
-- 转换所需的存档样本。测试存档不随仓库提供：SDK 的仪器测试用 `library/src/androidTest/assets/test_world.zip`（`.gitignore` 忽略），
-  本机另有 `sdk/local-worlds/real_world.zip` 供真机验证，均不进 git。
+- 转换所需的存档样本。测试存档不随仓库提供：SDK 的仪器测试用 `library/src/androidTest/assets/test_world.zip`（`.gitignore` 忽略），真机验证用的存档同样不进 git。
 
 ## 构建产物
 
