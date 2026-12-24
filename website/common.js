@@ -338,8 +338,8 @@
           return;
         }
 
-        // 版本表：倒序（最新的在最上面），一行一张卡
-        var rows = b.rows.slice().reverse();
+        // 版本表：VERSION.md 本身已是倒序（最新在最上），保持文件顺序渲染
+        var rows = b.rows;
         rows.forEach(function (r, idx) {
           var ver = (r[0] || '').replace(/\*\*/g, '');
           var feat = r[1] || '';
